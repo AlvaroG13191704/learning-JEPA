@@ -1,11 +1,11 @@
 <script lang="ts">
   import Chapter from '../lib/Chapter.svelte';
   const rows = [
-    ['1', 'Mini I-JEPA en CIFAR-10', 'I-JEPA, BYOL', '¿Qué pasa si quito el EMA? (verás el colapso)'],
+    ['1', 'Mini I-JEPA en CIFAR-10', 'I-JEPA, BYOL, S-JEPA', '¿Qué pasa si quito el EMA? (verás el colapso)'],
     ['2', 'Anti-colapso comparado', 'VICReg, LeJEPA', 'EMA, VICReg o SIGReg: ¿cuál da mejor rango efectivo?'],
     ['3', 'Audio', 'A-JEPA', '¿Importa enmascarar franjas de tiempo y frecuencia?'],
     ['4', 'Video', 'V-JEPA, MC-JEPA', '¿El encoder capta movimiento con máscaras en tubo?'],
-    ['5', 'Modelo del mundo con acciones', 'V-JEPA 2-AC, LeCun 2022, Contrafácticos', '¿Puedo planificar solo con representaciones? ¿Y razonar sobre lo que no hice?'],
+    ['5', 'Modelo del mundo con acciones', 'V-JEPA 2-AC, LeCun 2022, Contrafácticos, Atascados, Saltos cortos', '¿Puedo planificar solo con representaciones? ¿Y razonar sobre lo que no hice? ¿Y llegar lejos?'],
     ['6', 'JEPA en texto', 'LLM-JEPA, Platónica', '¿Las buenas vistas alinean texto con imágenes?'],
   ];
 </script>
