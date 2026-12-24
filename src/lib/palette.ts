@@ -1,6 +1,6 @@
 /** Paleta leída de las variables CSS, para dibujar en <canvas> con los mismos tokens que el resto del sitio. */
 const KEYS = [
-  'bg', 'surface', 'ink', 'muted', 'line', 'ctx', 'tgt', 'pred', 'ok', 'bad',
+  'bg', 'surface', 'rail', 'ink', 'muted', 'line', 'ctx', 'tgt', 'pred', 'ok', 'bad',
   'sky', 'sun', 'grass', 'tree', 'trunk', 'house', 'roof', 'mono',
 ] as const;
 export type PalKey = (typeof KEYS)[number];
