@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T03:22:00.000Z",
+  "title": "Design System: Atlas JEPA",
+  "extensions": {
+    "colorMeta": {
+      "prediction-violet": {
+        "role": "primary",
+        "displayName": "Prediction Violet",
+        "canonical": "oklch(49.1% 0.241 292.6)",
+        "tonalRamp": [
+          "oklch(16.0% 0.137 292.6)",
+          "oklch(27.0% 0.199 292.6)",
+          "oklch(39.0% 0.236 292.6)",
+          "oklch(51.0% 0.240 292.6)",
+          "oklch(63.0% 0.212 292.6)",
+          "oklch(75.0% 0.159 292.6)",
+          "oklch(86.0% 0.094 292.6)",
+          "oklch(95.0% 0.034 292.6)"
+        ]
+      },
+      "prediction-tint": {
+        "role": "primary",
+        "displayName": "Prediction Tint",
+        "canonical": "oklch(96.0% 0.022 297.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.025 297.4)",
+          "oklch(27.0% 0.025 297.4)",
+          "oklch(39.0% 0.025 297.4)",
+          "oklch(51.0% 0.025 297.4)",
+          "oklch(63.0% 0.025 297.4)",
+          "oklch(75.0% 0.025 297.4)",
+          "oklch(86.0% 0.025 297.4)",
+          "oklch(95.0% 0.012 297.4)"
+        ]
+      },
+      "context-blue": {
+        "role": "secondary",
+        "displayName": "Context Blue",
+        "canonical": "oklch(48.8% 0.217 264.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.124 264.4)",
+          "oklch(27.0% 0.179 264.4)",
+          "oklch(39.0% 0.212 264.4)",
+          "oklch(51.0% 0.216 264.4)",
+          "oklch(63.0% 0.191 264.4)",
+          "oklch(75.0% 0.143 264.4)",
+          "oklch(86.0% 0.085 264.4)",
+          "oklch(95.0% 0.031 264.4)"
+        ]
+      },
+      "context-tint": {
+        "role": "secondary",
+        "displayName": "Context Tint",
+        "canonical": "oklch(96.7% 0.016 266.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.018 266.3)",
+          "oklch(27.0% 0.018 266.3)",
+          "oklch(39.0% 0.018 266.3)",
+          "oklch(51.0% 0.018 266.3)",
+          "oklch(63.0% 0.018 266.3)",
+          "oklch(75.0% 0.018 266.3)",
+          "oklch(86.0% 0.018 266.3)",
+          "oklch(95.0% 0.009 266.3)"
+        ]
+      },
+      "target-amber": {
+        "role": "tertiary",
+        "displayName": "Target Amber",
+        "canonical": "oklch(55.5% 0.146 49.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.086 49.0)",
+          "oklch(27.0% 0.125 49.0)",
+          "oklch(39.0% 0.148 49.0)",
+          "oklch(51.0% 0.150 49.0)",
+          "oklch(63.0% 0.133 49.0)",
+          "oklch(75.0% 0.099 49.0)",
+          "oklch(86.0% 0.059 49.0)",
+          "oklch(95.0% 0.021 49.0)"
+        ]
+      },
+      "target-tint": {
+        "role": "tertiary",
+        "displayName": "Target Tint",
+        "canonical": "oklch(97.3% 0.021 79.1)",
+        "tonalRamp": [
+          "oklch(16.0% 0.024 79.1)",
+          "oklch(27.0% 0.024 79.1)",
+          "oklch(39.0% 0.024 79.1)",
+          "oklch(51.0% 0.024 79.1)",
+          "oklch(63.0% 0.024 79.1)",
+          "oklch(75.0% 0.024 79.1)",
+          "oklch(86.0% 0.024 79.1)",
+          "oklch(95.0% 0.012 79.1)"
+        ]
+      },
+      "verified-green": {
+        "role": "semantic",
+        "displayName": "Verified Green",
+        "canonical": "oklch(49.2% 0.109 157.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.062 157.0)",
+          "oklch(27.0% 0.090 157.0)",
+          "oklch(39.0% 0.107 157.0)",
+          "oklch(51.0% 0.109 157.0)",
+          "oklch(63.0% 0.096 157.0)",
+          "oklch(75.0% 0.072 157.0)",
+          "oklch(86.0% 0.043 157.0)",
+          "oklch(95.0% 0.016 157.0)"
+        ]
+      },
+      "verified-tint": {
+        "role": "semantic",
+        "displayName": "Verified Tint",
+        "canonical": "oklch(96.5% 0.017 162.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.019 162.8)",
+          "oklch(27.0% 0.019 162.8)",
+          "oklch(39.0% 0.019 162.8)",
+          "oklch(51.0% 0.019 162.8)",
+          "oklch(63.0% 0.019 162.8)",
+          "oklch(75.0% 0.019 162.8)",
+          "oklch(86.0% 0.019 162.8)",
+          "oklch(95.0% 0.009 162.8)"
+        ]
+      },
+      "error-crimson": {
+        "role": "semantic",
+        "displayName": "Error Crimson",
+        "canonical": "oklch(50.5% 0.190 27.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.109 27.5)",
+          "oklch(27.0% 0.158 27.5)",
+          "oklch(39.0% 0.187 27.5)",
+          "oklch(51.0% 0.190 27.5)",
+          "oklch(63.0% 0.168 27.5)",
+          "oklch(75.0% 0.126 27.5)",
+          "oklch(86.0% 0.075 27.5)",
+          "oklch(95.0% 0.027 27.5)"
+        ]
+      },
+      "error-tint": {
+        "role": "semantic",
+        "displayName": "Error Tint",
+        "canonical": "oklch(97.1% 0.013 17.4)",
+        "tonalRamp": [
+          "oklch(16.0% 0.015 17.4)",
+          "oklch(27.0% 0.015 17.4)",
+          "oklch(39.0% 0.015 17.4)",
+          "oklch(51.0% 0.015 17.4)",
+          "oklch(63.0% 0.015 17.4)",
+          "oklch(75.0% 0.015 17.4)",
+          "oklch(86.0% 0.015 17.4)",
+          "oklch(95.0% 0.007 17.4)"
+        ]
+      },
+      "newsprint-paper": {
+        "role": "neutral",
+        "displayName": "Newsprint Paper",
+        "canonical": "oklch(97.6% 0.002 247.8)",
+        "tonalRamp": [
+          "oklch(16.0% 0.002 247.8)",
+          "oklch(27.0% 0.002 247.8)",
+          "oklch(39.0% 0.002 247.8)",
+          "oklch(51.0% 0.002 247.8)",
+          "oklch(63.0% 0.002 247.8)",
+          "oklch(75.0% 0.002 247.8)",
+          "oklch(86.0% 0.002 247.8)",
+          "oklch(95.0% 0.001 247.8)"
+        ]
+      },
+      "broadsheet-white": {
+        "role": "neutral",
+        "displayName": "Broadsheet White",
+        "canonical": "oklch(100.0% 0.000 0.0)",
+        "tonalRamp": [
+          "oklch(16.0% 0.000 0.0)",
+          "oklch(27.0% 0.000 0.0)",
+          "oklch(39.0% 0.000 0.0)",
+          "oklch(51.0% 0.000 0.0)",
+          "oklch(63.0% 0.000 0.0)",
+          "oklch(75.0% 0.000 0.0)",
+          "oklch(86.0% 0.000 0.0)",
+          "oklch(95.0% 0.000 0.0)"
+        ]
+      },
+      "slate-rail": {
+        "role": "neutral",
+        "displayName": "Slate Rail",
+        "canonical": "oklch(95.7% 0.006 255.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.007 255.5)",
+          "oklch(27.0% 0.007 255.5)",
+          "oklch(39.0% 0.007 255.5)",
+          "oklch(51.0% 0.007 255.5)",
+          "oklch(63.0% 0.007 255.5)",
+          "oklch(75.0% 0.007 255.5)",
+          "oklch(86.0% 0.007 255.5)",
+          "oklch(95.0% 0.004 255.5)"
+        ]
+      },
+      "deep-navy": {
+        "role": "neutral",
+        "displayName": "Deep Navy",
+        "canonical": "oklch(21.1% 0.029 257.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.024 257.5)",
+          "oklch(27.0% 0.034 257.5)",
+          "oklch(39.0% 0.034 257.5)",
+          "oklch(51.0% 0.034 257.5)",
+          "oklch(63.0% 0.034 257.5)",
+          "oklch(75.0% 0.027 257.5)",
+          "oklch(86.0% 0.016 257.5)",
+          "oklch(95.0% 0.006 257.5)"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "oklch(44.6% 0.037 257.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.021 257.3)",
+          "oklch(27.0% 0.031 257.3)",
+          "oklch(39.0% 0.037 257.3)",
+          "oklch(51.0% 0.037 257.3)",
+          "oklch(63.0% 0.033 257.3)",
+          "oklch(75.0% 0.025 257.3)",
+          "oklch(86.0% 0.015 257.3)",
+          "oklch(95.0% 0.005 257.3)"
+        ]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "oklch(86.9% 0.020 252.9)",
+        "tonalRamp": [
+          "oklch(16.0% 0.023 252.9)",
+          "oklch(27.0% 0.023 252.9)",
+          "oklch(39.0% 0.023 252.9)",
+          "oklch(51.0% 0.023 252.9)",
+          "oklch(63.0% 0.023 252.9)",
+          "oklch(75.0% 0.023 252.9)",
+          "oklch(86.0% 0.021 252.9)",
+          "oklch(95.0% 0.008 252.9)"
+        ]
+      },
+      "masthead-rule": {
+        "role": "neutral",
+        "displayName": "Masthead Rule",
+        "canonical": "oklch(31.5% 0.042 258.3)",
+        "tonalRamp": [
+          "oklch(16.0% 0.027 258.3)",
+          "oklch(27.0% 0.039 258.3)",
+          "oklch(39.0% 0.046 258.3)",
+          "oklch(51.0% 0.047 258.3)",
+          "oklch(63.0% 0.041 258.3)",
+          "oklch(75.0% 0.031 258.3)",
+          "oklch(86.0% 0.018 258.3)",
+          "oklch(95.0% 0.007 258.3)"
+        ]
+      },
+      "masthead-muted": {
+        "role": "neutral",
+        "displayName": "Masthead Muted",
+        "canonical": "oklch(75.1% 0.038 253.5)",
+        "tonalRamp": [
+          "oklch(16.0% 0.033 253.5)",
+          "oklch(27.0% 0.043 253.5)",
+          "oklch(39.0% 0.043 253.5)",
+          "oklch(51.0% 0.043 253.5)",
+          "oklch(63.0% 0.043 253.5)",
+          "oklch(75.0% 0.038 253.5)",
+          "oklch(86.0% 0.022 253.5)",
+          "oklch(95.0% 0.008 253.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Guiding-question H1 headlines anchoring every module, concept map, and lab view without eyebrow kickers."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Depth-stratum section headers (Matemática, Papers) and Concept Map structural tier headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Simulation frame headers, equation titles, paper citation cards, MicroCheck questions, and study-rail sections."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Single-paragraph module overview beneath the H1, capped at 66ch in Slate Muted ink."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Primary conceptual prose inside 65ch columns, paper summaries, and figure captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Interactive chips, synoptic module titles, depth-switcher tabs, radio options, and masthead controls."
+      },
+      "mono-formula": {
+        "displayName": "Mono Formula",
+        "purpose": "Horizontally scrollable mathematical expressions inside equation blocks with inline semantic accents."
+      },
+      "mono-meta": {
+        "displayName": "Mono Meta",
+        "purpose": "Tabular numeric readouts, slider telemetry, arXiv citations, group tags, progress counters, and legends."
+      }
+    },
+    "shadows": [
+      {
+        "name": "drawer-overlay",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Lateral separation strictly on modal slide-over drawers (ReferenceDrawer, MobileNavDrawer) over the 60% deep-navy scrim; inline cards remain flat."
+      },
+      {
+        "name": "map-tab-indicator",
+        "value": "inset 0 3px 0 0 var(--pred)",
+        "purpose": "Flat top-edge active indicator on the desktop synoptic Mapa ledger cell without shifting cell height."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-editorial",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Crisp decelerating ease for chip border/fill shifts and stratum reveals."
+      },
+      {
+        "name": "duration-control",
+        "value": "150ms",
+        "purpose": "Interactive chip, tab, and button hover/active color and border transitions."
+      },
+      {
+        "name": "duration-stratum",
+        "value": "220ms",
+        "purpose": "Subtle 4px vertical stratumIn reveal when switching modules or progressive depth layers."
+      },
+      {
+        "name": "duration-bar",
+        "value": "300ms",
+        "purpose": "Smooth width and position updates on progress bars and latent concept probability meters."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce -> animation: none; scroll-behavior: auto",
+        "purpose": "Disarms stratum reveals, smooth scrolling, and continuous canvas loops when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "demo-split",
+        "value": "521px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "container-max",
+        "value": "1320px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Chip",
+      "kind": "button",
+      "refersTo": "chip-primary",
+      "description": "High-contrast Prediction Violet trigger reserved for primary simulation actions and forward module progression.",
+      "html": "<div class=\"ds-btn-row\"><button type=\"button\" class=\"ds-chip-go\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10a6 6 0 1 1-1.7-4.2L16 7.5\"/><path d=\"M16 3.5v4h-4\"/></svg><span>Nuevas máscaras</span></button><button type=\"button\" class=\"ds-chip-go\"><span>Siguiente: 02 · Evitar el Colapso</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10h12M11 5l5 5-5 5\"/></svg></button></div>",
+      "css": ".ds-btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-chip-go { font-family: var(--body, 'Public Sans', system-ui, -apple-system, sans-serif); font-size: 0.85rem; font-weight: 600; line-height: 1.3; padding: 7px 13px; border-radius: 3px; border: 1px solid var(--pred, #6d28d9); background: var(--pred, #6d28d9); color: var(--pred-ink, #ffffff); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: filter 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip-go:hover:not(:disabled) { filter: brightness(1.08); } .ds-chip-go:active:not(:disabled) { filter: brightness(0.96); } .ds-chip-go:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: 2px; } .ds-chip-go:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Interactive Toggle Chips",
+      "kind": "chip",
+      "refersTo": "chip-default",
+      "description": "Exclusive square-chamfered simulation and lab switcher controls inverting to Deep Navy when pressed.",
+      "html": "<div class=\"ds-chip-group\" role=\"group\" aria-label=\"Seleccionar simulación del Módulo 01\"><button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">1. Píxeles vs. significado</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">2. Generativo vs. JEPA</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">3. Máscara multi-bloque I-JEPA</button></div>",
+      "css": ".ds-chip-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-chip { font-family: var(--body, 'Public Sans', system-ui, -apple-system, sans-serif); font-size: 0.85rem; font-weight: 600; line-height: 1.3; padding: 7px 13px; border-radius: 3px; border: 1px solid var(--line, #cbd5e1); background: var(--bg, #f6f7f8); color: var(--ink, #101926); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip:hover:not(:disabled) { border-color: var(--ink, #101926); } .ds-chip[aria-pressed='true'] { background: var(--ink, #101926); color: var(--bg, #f6f7f8); border-color: var(--ink, #101926); } .ds-chip:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: 2px; } .ds-chip:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Broadsheet Masthead & Synoptic Ledger",
+      "kind": "nav",
+      "refersTo": "synoptic-cell-active",
+      "description": "Two-tier sticky editorial header pairing a deep-navy utility bar with a double-ruled horizontal module ledger and bookmark flag.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-masthead\"><div class=\"ds-masthead-left\"><a href=\"#nucleo\" class=\"ds-brand\">Atlas JEPA</a><span class=\"ds-masthead-meta\">5 módulos · 2020–2026 · 2/5 completados</span></div><div class=\"ds-masthead-actions\"><button type=\"button\" class=\"ds-masthead-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"3.5\" width=\"15\" height=\"3.5\" rx=\"1\"/><path d=\"M4 7v8.5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7\"/><path d=\"M8 10.5h4\"/></svg><span>Notas laterales</span></button><button type=\"button\" class=\"ds-masthead-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16.5 11.8A6.5 6.5 0 0 1 8.2 3.5a6.5 6.5 0 1 0 8.3 8.3Z\"/></svg><span>Oscuro</span></button></div></div><nav class=\"ds-synoptic\" aria-label=\"Módulos del Atlas JEPA\"><a href=\"#nucleo\" class=\"ds-synoptic-cell ds-synoptic-cell--active\" aria-current=\"page\"><span class=\"ds-synoptic-group ds-synoptic-group--active\">Troncal 01 <svg width=\"12\" height=\"12\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-ok-icon\" aria-hidden=\"true\"><path d=\"M4.5 10.5 8.2 14.2 15.8 6.2\"/></svg></span><span class=\"ds-synoptic-title\">El Núcleo Latente</span><span class=\"ds-synoptic-papers\">Idea · I-JEPA (2023)</span></a><a href=\"#colapso\" class=\"ds-synoptic-cell\"><span class=\"ds-bookmark-flag\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3.5h10v13.5l-5-3.2-5 3.2V3.5Z\"/></svg>Última visita</span><span class=\"ds-synoptic-group\">Troncal 02</span><span class=\"ds-synoptic-title\">Evitar el Colapso</span><span class=\"ds-synoptic-papers\">BYOL · VICReg · LeJEPA</span></a><a href=\"#mapa\" class=\"ds-synoptic-map\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 4.5 7.5 3l5 1.8 5-1.8v12.5l-5 1.8-5-1.8-5 1.8V4.5Z\"/><path d=\"M7.5 3v12.5M12.5 4.8v12.5\"/></svg><span>Mapa</span></a></nav></header>",
+      "css": ".ds-header { border-bottom: 1px solid var(--line, #cbd5e1); background: var(--surface, #ffffff); font-family: var(--body, 'Public Sans', system-ui, sans-serif); } .ds-masthead { background: var(--masthead, #101926); color: var(--masthead-ink, #f6f7f8); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; } .ds-masthead-left { display: flex; align-items: center; gap: 14px; min-width: 0; } .ds-brand { font-family: var(--display, 'Bitter', Georgia, serif); font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; color: var(--masthead-ink, #f6f7f8); text-decoration: none; } .ds-brand:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: 2px; } .ds-masthead-meta { border-left: 1px solid var(--masthead-line, #243247); padding-left: 14px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--masthead-muted, #9eb0c6); font-variant-numeric: tabular-nums; } .ds-masthead-actions { display: flex; align-items: center; gap: 8px; } .ds-masthead-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 3px; border: 1px solid var(--masthead-line, #243247); background: transparent; color: var(--masthead-ink, #f6f7f8); font-family: var(--body, 'Public Sans', system-ui, sans-serif); font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-masthead-btn:hover { border-color: var(--masthead-muted, #9eb0c6); } .ds-masthead-btn:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: 2px; } .ds-synoptic { border-top: 3px solid var(--line-strong, #101926); background-image: linear-gradient(var(--line, #cbd5e1), var(--line, #cbd5e1)); background-size: 100% 1px; background-position: 0 3px; background-repeat: no-repeat; padding-top: 4px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; } .ds-synoptic-cell { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-right: 1px solid var(--line, #cbd5e1); background: var(--surface, #ffffff); color: var(--ink, #101926); text-decoration: none; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-synoptic-cell:hover { background: var(--rail, #eef1f5); } .ds-synoptic-cell--active { background: var(--ctx-soft, #eff4ff); } .ds-synoptic-cell:focus-visible, .ds-synoptic-map:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: -2px; } .ds-synoptic-group { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--muted, #475569); } .ds-synoptic-group--active { color: var(--ctx, #1d4ed8); font-weight: 600; } .ds-ok-icon { color: var(--ok, #157347); } .ds-synoptic-title { font-size: 0.86rem; font-weight: 700; line-height: 1.25; color: var(--ink, #101926); } .ds-synoptic-papers { font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.68rem; color: var(--muted, #475569); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-bookmark-flag { position: absolute; top: 0; right: 8px; display: inline-flex; align-items: center; gap: 4px; background: var(--ctx, #1d4ed8); color: var(--ctx-ink, #ffffff); padding: 2px 6px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; } .ds-synoptic-map { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: var(--rail, #eef1f5); color: var(--ink, #101926); font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.74rem; font-weight: 600; text-decoration: none; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-synoptic-map:hover { background: var(--ctx-soft, #eff4ff); }"
+    },
+    {
+      "name": "Synchronized Depth Switcher",
+      "kind": "nav",
+      "refersTo": "depth-tab-active",
+      "description": "Three-layer progressive disclosure anchor pairing Intuition, Mathematics, and Papers tabs directly beside each module H1.",
+      "html": "<div class=\"ds-depth\"><div class=\"ds-depth-label\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 3 2.5 7l7.5 4 7.5-4L10 3Z\"/><path d=\"m2.5 10.5 7.5 4 7.5-4M2.5 14l7.5 4 7.5-4\"/></svg><span>Capa de profundidad</span></div><div class=\"ds-depth-tabs\" role=\"tablist\" aria-label=\"Capa de profundidad del módulo\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-depth-tab\">1. Intuición</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-depth-tab\">2. Matemática</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-depth-tab\">3. Papers</button></div></div>",
+      "css": ".ds-depth { display: inline-block; border: 1px solid var(--line, #cbd5e1); background: var(--surface, #ffffff); padding: 8px; } .ds-depth-label { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted, #475569); } .ds-depth-tabs { display: flex; flex-wrap: wrap; gap: 4px; } .ds-depth-tab { cursor: pointer; border-radius: 3px; border: 1px solid var(--line, #cbd5e1); background: var(--bg, #f6f7f8); color: var(--muted, #475569); padding: 6px 10px; font-family: var(--body, 'Public Sans', system-ui, sans-serif); font-size: 0.8rem; font-weight: 600; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-depth-tab:hover { border-color: var(--ink, #101926); color: var(--ink, #101926); } .ds-depth-tab[aria-selected='true'] { border-color: var(--ink, #101926); background: var(--ink, #101926); color: var(--bg, #f6f7f8); } .ds-depth-tab:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: 2px; }"
+    },
+    {
+      "name": "Simulation Stratum & Range Control",
+      "kind": "input",
+      "refersTo": "demo-stratum",
+      "description": "Broadsheet figure plate combining a 3px Prediction Violet top rule, tabular telemetry readout, range slider, and semantic color legend.",
+      "html": "<figure class=\"ds-demo\"><div class=\"ds-demo-head\"><h3 class=\"ds-demo-title\">Tapa partes de la escena</h3><span class=\"ds-demo-hint\">haz clic o usa flechas + Enter sobre la cuadrícula</span></div><div class=\"ds-readout\"><div>cuadrícula <b>14 × 14</b> = 196 parches</div><div>parches visibles de contexto <b>124</b> · objetivo oculto <b>72</b></div></div><label class=\"ds-slider\" for=\"ds-rot\"><span>rotación ortogonal Q<sub>m</sub></span><input id=\"ds-rot\" type=\"range\" min=\"0\" max=\"360\" value=\"142\" class=\"ds-range\" /><b>142°</b></label><div class=\"ds-legend\"><span class=\"ds-legend-item ds-sw-ctx\">contexto visible</span><span class=\"ds-legend-item ds-sw-tgt\">objetivo oculto</span><span class=\"ds-legend-item ds-sw-pred\">predicción latente</span></div><figcaption class=\"ds-demo-caption\">JEPA mide el error en el espacio de representaciones y descarta el ruido impredecible de cada píxel.</figcaption></figure>",
+      "css": ".ds-demo { margin: 0; background: var(--surface, #ffffff); border: 1px solid var(--line, #cbd5e1); border-top: 3px solid var(--pred, #6d28d9); padding: 18px 20px; color: var(--ink, #101926); font-family: var(--body, 'Public Sans', system-ui, sans-serif); } .ds-demo-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line, #cbd5e1); } .ds-demo-title { margin: 0; font-family: var(--display, 'Bitter', Georgia, serif); font-size: 1.08rem; font-weight: 700; line-height: 1.25; color: var(--ink, #101926); } .ds-demo-hint { font-size: 0.84rem; color: var(--muted, #475569); } .ds-readout { display: grid; gap: 4px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.8rem; color: var(--muted, #475569); font-variant-numeric: tabular-nums; margin-bottom: 12px; } .ds-readout b { color: var(--ink, #101926); font-weight: 600; } .ds-slider { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.78rem; color: var(--muted, #475569); font-variant-numeric: tabular-nums; margin-bottom: 12px; } .ds-slider b { color: var(--ink, #101926); } .ds-range { accent-color: var(--pred, #6d28d9); width: min(240px, 100%); cursor: pointer; } .ds-range:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: 3px; } .ds-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.73rem; color: var(--muted, #475569); } .ds-legend-item::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; } .ds-sw-ctx::before { background: var(--ctx, #1d4ed8); } .ds-sw-tgt::before { background: var(--tgt, #b45309); } .ds-sw-pred::before { background: var(--pred, #6d28d9); } .ds-demo-caption { margin-top: 12px; font-size: 0.9rem; line-height: 1.48; color: var(--muted, #475569); }"
+    },
+    {
+      "name": "Minimal Math Equation Block",
+      "kind": "card",
+      "refersTo": "equation-block",
+      "description": "Flat 2px ink-ruled mathematical band setting horizontally scrollable monospace formulas alongside semantic role prose.",
+      "html": "<div class=\"ds-eq-block\"><h3 class=\"ds-eq-title\">Formulación mínima de I-JEPA</h3><div class=\"ds-eq\">s<sub>x</sub> = f<sub>θ</sub>(x) &nbsp;&nbsp;·&nbsp;&nbsp; s<sub>y</sub> = sg(f<sub>θ̄</sub>(y))</div><div class=\"ds-eq\">L = (1/4) Σ<sub>i=1..4</sub> Σ<sub>j ∈ bloque i</sub> ‖ g<sub>φ</sub>(s<sub>x</sub>, pos<sub>j</sub>) − s<sub>j</sub> ‖₂²</div><p class=\"ds-eq-note\">El <span class=\"ds-k-ctx\">encoder de contexto f<sub>θ</sub></span> procesa los parches visibles, el <span class=\"ds-k-tgt\">encoder objetivo f<sub>θ̄</sub></span> corre bajo <em>stop-gradient</em> y el <span class=\"ds-k-pred\">predictor g<sub>φ</sub></span> minimiza la distancia L2 latente.</p></div>",
+      "css": ".ds-eq-block { background: var(--surface, #ffffff); border: 1px solid var(--line, #cbd5e1); border-top: 2px solid var(--line-strong, #101926); padding: 16px 18px; color: var(--ink, #101926); font-family: var(--body, 'Public Sans', system-ui, sans-serif); } .ds-eq-title { margin: 0 0 8px 0; font-family: var(--display, 'Bitter', Georgia, serif); font-size: 1.02rem; font-weight: 700; color: var(--ink, #101926); } .ds-eq { font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.96rem; line-height: 1.5; overflow-x: auto; white-space: nowrap; padding: 5px 0; color: var(--ink, #101926); } .ds-eq-note { margin: 6px 0 0 0; font-size: 0.92rem; line-height: 1.55; color: var(--muted, #475569); } .ds-k-ctx { color: var(--ctx, #1d4ed8); font-weight: 600; } .ds-k-tgt { color: var(--tgt, #b45309); font-weight: 600; } .ds-k-pred { color: var(--pred, #6d28d9); font-weight: 600; }"
+    },
+    {
+      "name": "Comprehension Micro-Check",
+      "kind": "custom",
+      "refersTo": "micro-check-card",
+      "description": "Signature study-rail self-check card with 2px ink top rule, radiogroup options, Verified Green feedback, and skip link.",
+      "html": "<section class=\"ds-check\" aria-label=\"Chequeo de comprensión\"><div class=\"ds-check-head\"><h2 class=\"ds-check-q\">¿Por qué I-JEPA oculta cuatro bloques grandes (15–20 %) en lugar de parches aislados?</h2><span class=\"ds-check-badge\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 10.5 8.2 14.2 15.8 6.2\"/></svg><span>Listo</span></span></div><p class=\"ds-check-sub\">Verifica tu intuición en 10 segundos antes de avanzar.</p><div class=\"ds-check-opts\" role=\"radiogroup\"><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"ds-check-opt\">Para procesar menos tokens en la GPU y acelerar cada iteración.</button><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"ds-check-opt ds-check-opt--ok\">Porque los bloques grandes impiden copiar texturas vecinas y obligan a inferir partes de objetos.</button></div><p class=\"ds-check-fb\" role=\"status\">Correcto. Al tapar bloques amplios (15–20 % de la imagen), la interpolación local falla y el predictor representa estructuras de alto nivel.</p><button type=\"button\" class=\"ds-check-skip\">Marcar módulo como leído sin responder</button></section>",
+      "css": ".ds-check { background: var(--surface, #ffffff); border: 1px solid var(--line, #cbd5e1); border-top: 2px solid var(--line-strong, #101926); padding: 16px; font-family: var(--body, 'Public Sans', system-ui, sans-serif); color: var(--ink, #101926); } .ds-check-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; } .ds-check-q { margin: 0; font-family: var(--display, 'Bitter', Georgia, serif); font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--ink, #101926); } .ds-check-badge { display: inline-flex; flex-shrink: 0; align-items: center; gap: 4px; border-radius: 3px; background: var(--ok-soft, #eaf7f0); color: var(--ok, #157347); padding: 2px 8px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.68rem; font-weight: 600; } .ds-check-sub { margin: 6px 0 0 0; font-size: 0.8rem; color: var(--muted, #475569); } .ds-check-opts { margin-top: 12px; display: grid; gap: 8px; } .ds-check-opt { width: 100%; cursor: pointer; border-radius: 3px; border: 1px solid var(--line, #cbd5e1); background: var(--bg, #f6f7f8); color: var(--ink, #101926); padding: 8px 12px; text-align: left; font-family: inherit; font-size: 0.86rem; line-height: 1.38; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-check-opt:hover { border-color: var(--ink, #101926); } .ds-check-opt:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: 2px; } .ds-check-opt--ok { border-color: var(--ok, #157347); background: var(--ok-soft, #eaf7f0); font-weight: 600; } .ds-check-fb { margin: 12px 0 0 0; border-radius: 3px; border: 1px solid var(--ok, #157347); background: var(--ok-soft, #eaf7f0); padding: 8px 12px; font-size: 0.84rem; line-height: 1.5; color: var(--ink, #101926); } .ds-check-skip { margin-top: 12px; border: 0; background: transparent; padding: 0; cursor: pointer; font-family: inherit; font-size: 0.78rem; color: var(--muted, #475569); text-decoration: underline; } .ds-check-skip:hover { color: var(--ink, #101926); } .ds-check-skip:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: 2px; }"
+    },
+    {
+      "name": "Concept Map Module Card",
+      "kind": "card",
+      "refersTo": "concept-card",
+      "description": "Square-edged broadsheet module node with topology-coded 3px top accent, bookmark badge, paper metadata, and completion footer.",
+      "html": "<button type=\"button\" class=\"ds-concept-card\"><div class=\"ds-concept-top\"><span class=\"ds-concept-title\">01 · El Núcleo Latente</span><span class=\"ds-concept-flag\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3.5h10v13.5l-5-3.2-5 3.2V3.5Z\"/></svg><span>Última visita</span></span></div><div class=\"ds-concept-meta\"><span class=\"ds-concept-group\">Troncal 01</span><span>·</span><span>Idea · I-JEPA (2023)</span><span>·</span><span>~4 min</span></div><p class=\"ds-concept-q\">¿Por qué predecir significado en vez de píxeles?</p><p class=\"ds-concept-sub\">Cómo JEPA reemplaza la reconstrucción de píxeles por predicción en espacio latente con dos encoders y un predictor.</p><div class=\"ds-concept-foot\"><span class=\"ds-concept-done\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 10.5 8.2 14.2 15.8 6.2\"/></svg><span>Completado</span></span><span class=\"ds-concept-cta\"><span>Abrir módulo</span><svg width=\"13\" height=\"13\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10h12M11 5l5 5-5 5\"/></svg></span></div></button>",
+      "css": ".ds-concept-card { display: flex; flex-direction: column; justify-content: space-between; width: 100%; max-width: 440px; cursor: pointer; text-align: left; background: var(--surface, #ffffff); border: 1px solid var(--line, #cbd5e1); border-top: 3px solid var(--ctx, #1d4ed8); padding: 20px; color: var(--ink, #101926); font-family: var(--body, 'Public Sans', system-ui, sans-serif); transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-concept-card:hover { border-color: var(--ink, #101926); border-top-color: var(--ctx, #1d4ed8); } .ds-concept-card:hover .ds-concept-title { color: var(--ctx, #1d4ed8); } .ds-concept-card:focus-visible { outline: 2px solid var(--pred, #6d28d9); outline-offset: 2px; } .ds-concept-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; } .ds-concept-title { font-family: var(--display, 'Bitter', Georgia, serif); font-size: 1.2rem; font-weight: 700; line-height: 1.2; color: var(--ink, #101926); transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-concept-flag { display: inline-flex; align-items: center; gap: 4px; border-radius: 2px; background: var(--ctx, #1d4ed8); color: var(--ctx-ink, #ffffff); padding: 2px 8px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.66rem; font-weight: 600; text-transform: uppercase; } .ds-concept-meta { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--mono, 'JetBrains Mono', monospace); font-size: 0.73rem; color: var(--muted, #475569); font-variant-numeric: tabular-nums; } .ds-concept-group { color: var(--ctx, #1d4ed8); font-weight: 600; } .ds-concept-q { margin: 12px 0 0 0; font-size: 0.95rem; font-weight: 600; color: var(--ink, #101926); } .ds-concept-sub { margin: 6px 0 0 0; font-size: 0.88rem; line-height: 1.52; color: var(--muted, #475569); } .ds-concept-foot { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line, #cbd5e1); display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; } .ds-concept-done { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--ok, #157347); } .ds-concept-cta { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--ctx, #1d4ed8); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Broadsheet Science Supplement",
+    "overview": "Atlas JEPA is modeled on a European-press science supplement (\"Suplemento de Ciencia\") where interactive comprehension replaces passive scrolling. A sticky deep-navy masthead and hairline-ruled five-module synoptic ledger establish immediate editorial authority above cool newsprint paper, while every conceptual chapter opens directly with a human guiding question and a live direct-manipulation experiment before introducing equations or primary arXiv citations.\n\nDensity is calibrated for active reading and experimentation: wide enough (`1320px` ceiling) to hold interactive `<canvas>` simulations alongside a continuous ruled `328px` study rail, yet disciplined down to a calm `65ch` prose column so explanatory writing never stretches across the viewport. Structural hierarchy comes from flat tonal planes, crisp `1px` hairlines, and signature `3px` over `1px` broadsheet double-rules rather than shadows, rounded cards, or decorative chrome.\n\nThe system explicitly rejects generic collapsible-sidebar documentation layouts, colored left-border callout stripes, eyebrow kickers above page headings, pill-shaped buttons, and decorative color gradients. All user-facing copy, diagrams, and canvas readouts are authored in Spanish (`lang=\"es\"`) with full keyboard operability and live light/dark polarity switching.",
+    "keyCharacteristics": [
+      "Cool newsprint canvas anchored by a deep-navy masthead and a flat five-module horizontal synoptic ledger.",
+      "Manipulation-first strata separated by architectural `3px` + `1px` broadsheet double-rules instead of elevation shadows.",
+      "Three-role semantic color coding — Context Blue, Target Amber, and Prediction Violet — synchronized identically across prose, equations, and live `<canvas>` drawings.",
+      "Slab-serif editorial authority (`Bitter`) paired with calm humanist reading prose (`Public Sans`) and tabular monospace telemetry (`JetBrains Mono`).",
+      "Progressive three-layer depth switching (`1. Intuición` · `2. Matemática` · `3. Papers`) paired with an unobtrusive right-hand study rail and single-question comprehension micro-check."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Pigment Rule",
+        "body": "Context Blue, Target Amber, and Prediction Violet are strictly cognitive instruments reserved for simulations, equation highlights, active-state anchors, and module topology — never decorative fills or page backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paired Contrast Rule",
+        "body": "Every theme toggle swaps both DOM surfaces and `<canvas>` simulation pigments simultaneously from `:root` CSS custom properties, preserving legible contrast across prose, formulas, and rendered diagrams in both light and dark modes.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "Page and module openers lead directly with the bold `Bitter` guiding-question `<h1>`; module numbers, paper summaries, and reading times sit cleanly beneath the headline in `JetBrains Mono`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "All live simulation readouts, slider counters, progress percentages, and paper citations render in `JetBrains Mono` with `font-variant-numeric: tabular-nums` so columns never jitter during real-time manipulation.",
+        "section": "typography"
+      },
+      {
+        "name": "The Manipulation-First Stratum Rule",
+        "body": "Inside every module's default Intuition layer, the interactive experiment band opens immediately beneath the broadsheet double-rule at full column width, preceding explanatory prose, synthesis bullets, and formulas.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper-And-Rule Rule",
+        "body": "Inline containers stay completely flat at rest and on hover; establish hierarchy through tonal surface stepping, `1px` hairlines, and heavy top rules instead of drop shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do open every module and view directly with a bold `Bitter` guiding-question `<h1>` and place its `JetBrains Mono` metadata strip cleanly underneath (The No-Eyebrow Rule).",
+      "Do anchor interactive simulations directly beneath the `.rule-double` broadsheet divider at full primary column width before presenting prose or formulas (The Manipulation-First Stratum Rule).",
+      "Do use `--ctx` (`#1d4ed8` / `#6ea2ff`), `--tgt` (`#b45309` / `#f5b041`), and `--pred` (`#6d28d9` / `#c098ff`) strictly for visible context, hidden/future target, and latent prediction across both DOM text and `<canvas>` drawings via `palette.ts` (The Semantic Pigment Rule).",
+      "Do separate structural containers with flat tonal contrast (`--bg`, `--surface`, `--rail`), `1px` `--line` hairlines, and `2px`–`3px` top borders while keeping corners at `0px` on containers and `3px` on interactive controls (The Paper-And-Rule Rule).",
+      "Do format every live metric, slider value, arXiv citation, and progress counter in `JetBrains Mono` with `tabular-nums`, and keep prose columns capped at `65ch` (The Tabular Telemetry Rule).",
+      "Do wire every interactive `<canvas>` and diagram for keyboard operability (`tabindex=\"0\"`, arrow/Enter handling, explicit pause controls) and respect `prefers-reduced-motion: reduce`."
+    ],
+    "donts": [
+      "Don't place uppercase eyebrow kickers above `<h1>` headings or wrap modules inside a collapsible left-hand sidebar documentation template.",
+      "Don't use colored left-border callout stripes (`border-left: 3px/4px solid ...`) on cards, notes, or equations — broadsheet semantic accents belong exclusively on the top border.",
+      "Don't add drop shadows (`box-shadow`) to inline simulation frames, cards, equation blocks, micro-checks, or hover states; shadows are restricted to modal slide-over drawers.",
+      "Don't round structural containers or use pill-shaped buttons (`>4px` radius); `4px` is the upper ceiling and belongs strictly to `<canvas>` viewports and SVG diagram nodes.",
+      "Don't hardcode hex values or generic `'sans-serif'` fonts inside `<canvas>` scripts — always read active `:root` tokens through `palette.ts` so dark mode and brand typography stay synchronized.",
+      "Don't introduce raw Unicode emoji or ad-hoc icon glyphs for UI controls — extend `Icon.svelte` using its unified `20 × 20` `1.6px`-stroke SVG grammar."
+    ]
+  }
+}
