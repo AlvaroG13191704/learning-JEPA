@@ -5,13 +5,15 @@
   import type { CheckOption } from '../lib/MicroCheck.svelte';
   import CollapseDemo from '../demos/CollapseDemo.svelte';
   import SigregDemo from '../demos/SigregDemo.svelte';
+  import SjepaDemo from '../demos/SjepaDemo.svelte';
 
-  type CollapseLab = 'collapse' | 'sigreg';
+  type CollapseLab = 'collapse' | 'sigreg' | 'sjepa';
   let lab = $state<CollapseLab>('collapse');
 
   const LABS: { value: CollapseLab; label: string }[] = [
     { value: 'collapse', label: '1. Sin freno · BYOL · VICReg' },
     { value: 'sigreg', label: '2. LeJEPA: SIGReg en 1D' },
+    { value: 'sjepa', label: '3. Futuros múltiples (S-JEPA 2026)' },
   ];
 
   const checkOptions: CheckOption[] = [
@@ -52,8 +54,10 @@
 
     {#if lab === 'collapse'}
       <CollapseDemo />
-    {:else}
+    {:else if lab === 'sigreg'}
       <SigregDemo />
+    {:else}
+      <SjepaDemo />
     {/if}
   {/snippet}
 
@@ -67,6 +71,9 @@
     <p>
       En noviembre de 2025, <b>LeJEPA</b> (Balestriero y LeCun) reemplazó esas heurísticas por un teorema: si no conoces de antemano las tareas futuras, la forma óptima para la nube de embeddings es una <b>gaussiana isotrópica</b>. Para forzarla sin costes cuadráticos propusieron <b>SIGReg</b>: proyectar el lote sobre direcciones aleatorias 1D y comprobar mediante el test de Epps-Pulley que cada sombra tenga forma de campana. Sin EMA, sin <i>stop-gradient</i> y con un solo parámetro <code>λ</code>.
     </p>
+    <p>
+      Quedaba todavía otra pieza del plano original de LeCun (criterio 4): evitar que un predictor determinista entrenado con L2 <b>promedie futuros ambiguos</b> (por ejemplo, responder un híbrido inexistente entre «perro» y «gato» tras un bloque oculto). En noviembre de 2026, <b>S-JEPA</b> (Giakoumoglou et al.) rescató la variable latente estocástica <code>z</code>: durante el entrenamiento un <i>posterior</i> observa contexto y objetivo para proponer <code>z</code>, un <i>prior</i> observa solo el contexto y un término <b>KL</b> impide que <code>z</code> copie la respuesta. En inferencia basta muestrear varios <code>z</code> del prior para obtener múltiples futuros plausibles y un mapa de incertidumbre por parche sin reconstruir píxeles.
+    </p>
   {/snippet}
 
   {#snippet summary()}
@@ -74,6 +81,7 @@
       <li><span><b>El enemigo número uno:</b> sin restricciones, comparar representaciones converge a vectores constantes con pérdida cero.</span></li>
       <li><span><b>Heurística vs. reglas explícitas:</b> BYOL evita el colapso mediante asimetría (EMA + <i>stop-gradient</i>); VICReg penaliza directamente baja varianza y alta covarianza.</span></li>
       <li><span><b>Prueba óptima (LeJEPA / SIGReg):</b> empuja la nube hacia una gaussiana isotrópica con proyecciones aleatorias 1D y un único hiperparámetro (<code>λ ≈ 0.05</code>).</span></li>
+      <li><span><b>Futuros múltiples (S-JEPA, 2026):</b> añade una variable latente <code>z</code> y un término KL (criterio 4 de LeCun) para no promediar continuaciones ambiguas y estimar incertidumbre.</span></li>
     </ol>
   {/snippet}
 
@@ -136,6 +144,14 @@
         En cada dirección aleatoria <code>u</code> (256 por defecto, remuestreadas en cada paso), el test de Epps-Pulley compara la función característica empírica contra una normal estándar <code>N(0, 1)</code>. Es diferenciable, tiene gradiente acotado y complejidad lineal respecto al tamaño del lote.
       </p>
     </div>
+
+    <div class="eq-block">
+      <h3 class="font-display text-[1.02rem] font-bold text-ink">4. Variable latente estocástica y término KL (S-JEPA, nov 2026)</h3>
+      <div class="eq mt-2">L = E<sub>q</sub>[ ‖sg(s<sub>y</sub>) − g(s<sub>x</sub>, z)‖² ] + β · KL( q(z | s<sub>x</sub>, s<sub>y</sub>) ‖ p(z | s<sub>x</sub>) )</div>
+      <p class="eq-note">
+        <code>q</code> es el posterior y <code>p</code> el prior, ambos gaussianas diagonales de 128 dimensiones; <code>sg</code> es <i>stop-gradient</i> como en I-JEPA y <code>z</code> entra al <span class="k-pred">predictor g</span> como un token adicional. El término KL impide que <code>z</code> copie la respuesta (criterio 4 de LeCun), usando <code>β = 0,01</code> con subida progresiva desde 0 durante el primer 30 % del entrenamiento. Si <code>β = 0</code> y <code>z</code> es determinista, se recupera la forma de la pérdida de I-JEPA (misma forma funcional, no los mismos parámetros).
+      </p>
+    </div>
   {/snippet}
 
   {#snippet papers()}
@@ -194,6 +210,31 @@
         </p>
         <p class="text-muted">
           <b>Matiz importante:</b> en el paper original, LeJEPA entrena sobre vistas recortadas (globales y locales al estilo DINO) y no mediante máscaras de bloques como I-JEPA.
+        </p>
+      </div>
+    </article>
+
+    <article class="border border-line border-t-2 border-t-pred bg-surface p-4">
+      <h3 class="font-display text-[1.05rem] font-bold text-ink">
+        S-JEPA: A Stochastic Latent Variable Generalization of Joint-Embedding Predictive Architectures
+      </h3>
+      <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.74rem] text-muted">
+        <span class="rounded-[3px] bg-pred-soft px-1.5 py-0.5 font-semibold text-pred">Nuevo 2026 · 9 nov 2026</span>
+        <span>Giakoumoglou, Giakoumoglou &amp; Stathaki (Imperial College London, CERTH)</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://arxiv.org/abs/2611.09302" target="_blank" rel="noopener" class="inline-flex items-center gap-1">
+          <span>arXiv:2611.09302</span>
+          <Icon name="external" size={12} />
+        </a>
+        <span aria-hidden="true">·</span>
+        <span>sin código público enlazado</span>
+      </p>
+      <div class="mt-2.5 space-y-2 text-[0.92rem] leading-relaxed text-ink">
+        <p>
+          En ImageNet (600 épocas), la sonda lineal sube de 72,9 a 73,5 con ViT-B/16 y de 77,5 a 78,3 con ViT-L/16 (LeJEPA reporta 77,1 con ViT-L/16 bajo otro calendario de 100 épocas). Destaca en tareas estructurales como contar objetos en CLEVR (pasa de 85,6 a 89,4), aunque I-JEPA sigue por delante en iNat2018 (48,4 frente a 44,3). Con 50 muestras de <code>z</code> por imagen obtiene mapas de incertidumbre por parche (siempre cero en I-JEPA).
+        </p>
+        <p class="text-muted">
+          <b>Límites reconocidos por los autores:</b> los resultados principales provienen de una sola corrida; hay un único <code>z</code> por imagen y no uno por zona oculta; las predicciones salen inicialmente poco dispersas y requieren recalibración; la correlación entre incertidumbre y error dentro de una imagen es débil (<code>ρ = 0,16</code>); y para visualizar imágenes entrenan aparte un decodificador de difusión (protocolo RCDM) que no forma parte de S-JEPA.
         </p>
       </div>
     </article>

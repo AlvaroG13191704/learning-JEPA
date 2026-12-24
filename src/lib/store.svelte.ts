@@ -3,9 +3,11 @@ import { isModuleId, type DepthLayer, type ModuleId } from './curriculum';
 export type AppRoute =
   | { view: 'module'; moduleId: ModuleId }
   | { view: 'map' }
+  | { view: 'foundations' }
   | { view: 'lab' };
 
 export type DrawerMode = 'none' | 'reference' | 'mobile-nav';
+export type RefTab = 'mc-jepa' | 'vjepa-21' | 'unstick' | 'radar' | 'jepa-lab';
 
 const STORAGE_COMPLETED = 'atlas-jepa:completed:v2';
 const STORAGE_BOOKMARK = 'atlas-jepa:bookmark:v2';
@@ -22,6 +24,7 @@ function safeSet(key: string, value: string) {
 function parseHash(hash: string): AppRoute {
   const clean = hash.replace(/^#\/?/, '').trim();
   if (clean === 'mapa') return { view: 'map' };
+  if (clean === 'fundamentos') return { view: 'foundations' };
   if (clean === 'practica') return { view: 'lab' };
   const match = clean.match(/^modulo\/([a-z-]+)$/);
   if (match && isModuleId(match[1])) return { view: 'module', moduleId: match[1] };
@@ -30,6 +33,7 @@ function parseHash(hash: string): AppRoute {
 
 function routeToHash(r: AppRoute): string {
   if (r.view === 'map') return '#/mapa';
+  if (r.view === 'foundations') return '#/fundamentos';
   if (r.view === 'lab') return '#/practica';
   return `#/modulo/${r.moduleId}`;
 }
@@ -82,7 +86,7 @@ function createStore() {
   let bookmark = $state<ModuleId>(initialBookmark);
   let theme = $state<'light' | 'dark'>(initialTheme);
   let drawer = $state<DrawerMode>('none');
-  let refTab = $state<'mc-jepa' | 'vjepa-21' | 'jepa-lab'>('mc-jepa');
+  let refTab = $state<RefTab>('mc-jepa');
 
   if (typeof document !== 'undefined') {
     document.documentElement.dataset.theme = initialTheme;
@@ -145,7 +149,7 @@ function createStore() {
     }
   }
 
-  function openReference(tab: 'mc-jepa' | 'vjepa-21' | 'jepa-lab' = 'mc-jepa') {
+  function openReference(tab: RefTab = 'mc-jepa') {
     refTab = tab;
     drawer = 'reference';
   }
@@ -167,7 +171,7 @@ function createStore() {
     get theme() { return theme; },
     get drawer() { return drawer; },
     get refTab() { return refTab; },
-    set refTab(v: 'mc-jepa' | 'vjepa-21' | 'jepa-lab') { refTab = v; },
+    set refTab(v: RefTab) { refTab = v; },
     goTo,
     goModule,
     setDepth,

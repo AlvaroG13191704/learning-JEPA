@@ -2,18 +2,21 @@
   import ModuleShell from '../lib/ModuleShell.svelte';
   import Chips from '../lib/Chips.svelte';
   import Icon from '../lib/Icon.svelte';
+  import { atlas } from '../lib/store.svelte';
   import type { CheckOption } from '../lib/MicroCheck.svelte';
   import HeroDemo from '../demos/HeroDemo.svelte';
   import CompareDiagram from '../demos/CompareDiagram.svelte';
   import IjepaDemo from '../demos/IjepaDemo.svelte';
+  import PipelineDemo from '../demos/PipelineDemo.svelte';
 
-  type CoreLab = 'hero' | 'compare' | 'ijepa';
+  type CoreLab = 'hero' | 'compare' | 'ijepa' | 'pipeline';
   let lab = $state<CoreLab>('hero');
 
   const LABS: { value: CoreLab; label: string }[] = [
     { value: 'hero', label: '1. Píxeles vs. significado' },
     { value: 'compare', label: '2. Generativo vs. JEPA' },
     { value: 'ijepa', label: '3. Máscara multi-bloque I-JEPA' },
+    { value: 'pipeline', label: '4. Por dentro paso a paso' },
   ];
 
   const checkOptions: CheckOption[] = [
@@ -56,8 +59,10 @@
       <HeroDemo />
     {:else if lab === 'compare'}
       <CompareDiagram />
-    {:else}
+    {:else if lab === 'ijepa'}
       <IjepaDemo />
+    {:else}
+      <PipelineDemo />
     {/if}
   {/snippet}
 
@@ -69,7 +74,7 @@
       Toda la familia se apoya en tres piezas. El <span class="k-ctx">encoder de contexto</span> resume únicamente la parte visible. El <span class="k-tgt">encoder objetivo</span> resume la parte oculta sin recibir gradientes, actualizado como media móvil exponencial (EMA) del primero. El <span class="k-pred">predictor liviano</span> toma el resumen del contexto más las posiciones de las zonas tapadas y estima los vectores objetivo correspondientes.
     </p>
     <p>
-      En <b>I-JEPA</b>, la imagen se divide en una cuadrícula de parches (por ejemplo, 14×14 para 224 píxeles con parches de 16). Se eligen cuatro bloques <span class="k-tgt">objetivo</span> grandes (15–20 % de la imagen cada uno) y un bloque de <span class="k-ctx">contexto</span> amplio (85–100 %, al que se le restan los parches solapados). Así la red aprende semántica de objetos sin recurrir a aumentos manuales de color ni recortes heurísticos.
+      En <b>I-JEPA</b>, la imagen se divide en una cuadrícula de parches (por ejemplo, 14×14 para 224 píxeles con parches de 16). Se eligen cuatro bloques <span class="k-tgt">objetivo</span> grandes (15–20 % de la imagen cada uno) y un bloque de <span class="k-ctx">contexto</span> amplio (85–100 %, al que se le restan los parches solapados). Así la red aprende semántica de objetos sin recurrir a aumentos manuales de color ni recortes heurísticos. En la pestaña <b>4. Por dentro paso a paso</b> puedes seguir una iteración completa —ocho líneas de código y las tres redes en orden— y pulsar <b>Romperlo</b> para comprobar cómo colapsa la pérdida hacia cero al desactivar <i>stop-gradient</i> y EMA.
     </p>
   {/snippet}
 
@@ -94,10 +99,21 @@
     </div>
 
     <div class="border border-line border-t-2 border-t-ctx bg-surface p-4 text-[0.92rem] leading-relaxed text-muted">
-      <h3 class="font-display text-[1rem] font-bold text-ink">Un detalle crucial de implementación</h3>
+      <h3 class="font-display text-[1rem] font-bold text-ink">Detalles clave de implementación</h3>
       <p class="mt-2">
-        El <span class="k-tgt">encoder objetivo</span> ve la <b>imagen completa</b> antes de recortar los parches objetivo de su salida. Si solo viera el recorte oculto aislado, cada parche perdería el contexto global de la escena y su representación sería mucho menos semántica.
+        El <span class="k-tgt">encoder objetivo</span> ve la <b>imagen completa</b> dentro de <code>torch.no_grad()</code> antes de recortar los parches objetivo de su salida, y sus pesos quedan fuera del optimizador (la EMA se aplica a mano tras <code>opt.step()</code>). Si solo viera el recorte oculto aislado, cada parche perdería el contexto global de la escena y su representación sería mucho menos semántica.
       </p>
+      <div class="mt-3.5 flex flex-wrap items-center gap-3 border-t border-line pt-3">
+        <span class="text-[0.86rem] text-muted">¿Necesitas repasar normas L1/L2, gradientes, ViT o familias SSL?</span>
+        <button
+          type="button"
+          onclick={() => atlas.goTo({ view: 'foundations' })}
+          class="chip py-1.5 text-[0.82rem]"
+        >
+          <Icon name="layers" size={14} />
+          <span>Abrir Caja de Fundamentos (F1–F8)</span>
+        </button>
+      </div>
     </div>
   {/snippet}
 
@@ -130,6 +146,28 @@
         <p class="text-muted">
           <b>Puente al Módulo 02:</b> comparar representaciones introduce una trampa evidente. Si la red devuelve el mismo vector constante para cualquier imagen, la pérdida cae a cero sin aprender nada. Ese problema es el <b>colapso</b>, y resolverlo define la evolución de toda la familia JEPA.
         </p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 text-[0.86rem] text-muted">
+          <span class="font-semibold text-ink">Código de referencia:</span>
+          <a
+            href="https://github.com/facebookresearch/ijepa"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1 font-mono text-[0.8rem]"
+          >
+            <span>facebookresearch/ijepa</span>
+            <Icon name="external" size={12} />
+          </a>
+          <a
+            href="https://github.com/facebookresearch/eb_jepa"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1 font-mono text-[0.8rem]"
+          >
+            <span>facebookresearch/eb_jepa</span>
+            <Icon name="external" size={12} />
+          </a>
+          <span class="text-[0.82rem]">(ejemplos didácticos de imagen, video y planificación)</span>
+        </div>
       </div>
     </article>
   {/snippet}

@@ -9,6 +9,7 @@
   import M4WorldModels from './modules/M4WorldModels.svelte';
   import M5LanguageGeometry from './modules/M5LanguageGeometry.svelte';
   import ConceptMap from './modules/ConceptMap.svelte';
+  import FoundationsLab from './modules/FoundationsLab.svelte';
   import LabGuide from './modules/LabGuide.svelte';
 </script>
 
@@ -25,6 +26,8 @@
   <main id="contenido-principal" class="flex-1">
     {#if atlas.route.view === 'map'}
       <ConceptMap />
+    {:else if atlas.route.view === 'foundations'}
+      <FoundationsLab />
     {:else if atlas.route.view === 'lab'}
       <LabGuide />
     {:else if atlas.route.moduleId === 'nucleo'}
@@ -45,9 +48,9 @@
       <div>
         <span class="font-display font-bold text-ink">Atlas JEPA</span>
         <span class="mx-2 text-line" aria-hidden="true">|</span>
-        <span>Guía conceptual e interactiva · 2020–2026 · 5 módulos y 15 simulaciones en vivo</span>
+        <span>Guía conceptual e interactiva · 2020–2026 · 5 módulos, fundamentos y 28 simulaciones</span>
       </div>
-      <div class="flex flex-wrap items-center gap-4 font-mono text-[0.74rem]">
+      <div class="flex flex-wrap items-center gap-4 font-body text-[0.8rem]">
         <button
           type="button"
           onclick={() => atlas.goTo({ view: 'map' })}
@@ -57,17 +60,24 @@
         </button>
         <button
           type="button"
-          onclick={() => atlas.goTo({ view: 'lab' })}
+          onclick={() => atlas.goTo({ view: 'foundations' })}
           class="cursor-pointer border-0 bg-transparent p-0 text-ctx underline hover:text-pred"
         >
-          Del paper al código
+          Fundamentos
         </button>
         <button
           type="button"
-          onclick={() => atlas.openReference('mc-jepa')}
+          onclick={() => atlas.goTo({ view: 'lab' })}
           class="cursor-pointer border-0 bg-transparent p-0 text-ctx underline hover:text-pred"
         >
-          Notas laterales
+          Práctica e investigación
+        </button>
+        <button
+          type="button"
+          onclick={() => atlas.openReference('radar')}
+          class="cursor-pointer border-0 bg-transparent p-0 text-ctx underline hover:text-pred"
+        >
+          Radar 2026
         </button>
       </div>
     </div>

@@ -9,9 +9,11 @@
   const mobileLabel = $derived(
     atlas.route.view === 'map'
       ? 'Mapa conceptual'
-      : atlas.route.view === 'lab'
-        ? 'Del paper al código'
-        : `${currentModule?.num} · ${currentModule?.shortTitle}`
+      : atlas.route.view === 'foundations'
+        ? 'Caja de Fundamentos'
+        : atlas.route.view === 'lab'
+          ? 'Del paper al código'
+          : `${currentModule?.num} · ${currentModule?.shortTitle}`
   );
 </script>
 
@@ -35,12 +37,22 @@
       <div class="flex items-center gap-2">
         <button
           type="button"
+          onclick={() => atlas.goTo({ view: 'foundations' })}
+          class="hidden cursor-pointer items-center gap-1.5 rounded-[3px] border border-masthead-line px-2.5 py-1.5 text-[0.78rem] font-medium text-masthead-ink transition-colors hover:border-masthead-muted lg:inline-flex
+            {atlas.route.view === 'foundations' ? 'bg-masthead-line' : 'bg-transparent'}"
+        >
+          <Icon name="layers" size={14} />
+          <span>Fundamentos</span>
+        </button>
+
+        <button
+          type="button"
           onclick={() => atlas.goTo({ view: 'lab' })}
           class="hidden cursor-pointer items-center gap-1.5 rounded-[3px] border border-masthead-line px-2.5 py-1.5 text-[0.78rem] font-medium text-masthead-ink transition-colors hover:border-masthead-muted lg:inline-flex
             {atlas.route.view === 'lab' ? 'bg-masthead-line' : 'bg-transparent'}"
         >
           <Icon name="code" size={14} />
-          <span>Del paper al código</span>
+          <span>Práctica e investigación</span>
         </button>
 
         <button

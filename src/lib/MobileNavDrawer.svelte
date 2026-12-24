@@ -99,7 +99,15 @@
             class="chip w-full justify-start"
           >
             <Icon name="map" size={14} />
-            <span>Mapa conceptual interactivo</span>
+            <span>Mapa conceptual y convergencia</span>
+          </button>
+          <button
+            type="button"
+            onclick={() => atlas.goTo({ view: 'foundations' })}
+            class="chip w-full justify-start"
+          >
+            <Icon name="layers" size={14} />
+            <span>Caja de Fundamentos (8 bases)</span>
           </button>
           <button
             type="button"
@@ -107,7 +115,7 @@
             class="chip w-full justify-start"
           >
             <Icon name="code" size={14} />
-            <span>Del paper al código (jepa-lab)</span>
+            <span>Práctica e investigación (jepa-lab)</span>
           </button>
           <button
             type="button"
@@ -115,7 +123,7 @@
             class="chip w-full justify-start"
           >
             <Icon name="archive" size={14} />
-            <span>Notas laterales (MC-JEPA · V-JEPA 2.1)</span>
+            <span>Notas laterales y radar 2026</span>
           </button>
         </div>
       </div>
