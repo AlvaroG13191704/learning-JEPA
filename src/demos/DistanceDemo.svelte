@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, pointerPos, registerDemo } from '../lib/canvas';
   import Chips from '../lib/Chips.svelte';
@@ -26,7 +26,11 @@
   let l2 = $derived(Math.hypot(dx, dy));
   let cos = $derived((p[0] * s[0] + p[1] * s[1]) / (Math.hypot(...p) * Math.hypot(...s) || 1));
 
-  $effect(() => { void p; void mode; draw(); });
+  $effect(() => {
+    void p;
+    void mode;
+    untrack(() => draw());
+  });
 
   onMount(() => {
     const ctx = setupCanvas(cv, W, H);
@@ -42,9 +46,17 @@
       ctx.strokeStyle = P.line; ctx.lineWidth = 1;
       for (let x = O[0] % S; x < W; x += S) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (let y = O[1] % S; y < H; y += S) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-      ctx.strokeStyle = P.muted; ctx.beginPath(); ctx.moveTo(O[0], 0); ctx.lineTo(O[0], H); ctx.moveTo(0, O[1]); ctx.lineTo(W, O[1]); ctx.stroke();
-      ctx.fillStyle = P.muted; ctx.font = '11px ' + P.mono; ctx.textAlign = 'left';
-      ctx.fillText('dim 1 →', W - 62, O[1] - 6); ctx.fillText('dim 2 ↑', O[0] + 6, 14);
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(O[0], 10); ctx.lineTo(O[0], H); ctx.moveTo(0, O[1]); ctx.lineTo(W - 10, O[1]); ctx.stroke();
+      // Puntas de flecha vectoriales para ambos ejes
+      ctx.beginPath();
+      ctx.moveTo(W - 14, O[1] - 4); ctx.lineTo(W - 9, O[1]); ctx.lineTo(W - 14, O[1] + 4);
+      ctx.moveTo(O[0] - 4, 14); ctx.lineTo(O[0], 9); ctx.lineTo(O[0] + 4, 14);
+      ctx.stroke();
+      ctx.fillStyle = P.muted; ctx.font = '11px ' + P.mono; ctx.textAlign = 'right';
+      ctx.fillText('dim 1', W - 16, O[1] - 7);
+      ctx.textAlign = 'left';
+      ctx.fillText('dim 2', O[0] + 7, 16);
       const [sx, sy] = toScr(s), [px, py] = toScr(p);
 
       if (mode === 'l2') {
@@ -59,8 +71,12 @@
       } else {
         arrow([0, 0], s, P.tgt, 2.5); arrow([0, 0], p, P.pred, 2.5);
         const a1 = Math.atan2(-s[1], s[0]), a2 = Math.atan2(-p[1], p[0]);
-        ctx.strokeStyle = P.ok; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(O[0], O[1], 34, Math.min(a1, a2), Math.max(a1, a2)); ctx.stroke();
-        ctx.fillStyle = P.ok; ctx.font = '700 12px ' + P.mono; ctx.fillText('θ', O[0] + 40 * Math.cos((a1 + a2) / 2), O[1] + 40 * Math.sin((a1 + a2) / 2) + 4);
+        let diff = a2 - a1;
+        if (diff > Math.PI) diff -= 2 * Math.PI;
+        if (diff < -Math.PI) diff += 2 * Math.PI;
+        ctx.strokeStyle = P.ok; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(O[0], O[1], 34, a1, a1 + diff, diff < 0); ctx.stroke();
+        ctx.fillStyle = P.ok; ctx.font = '700 12px ' + P.mono; ctx.textAlign = 'center';
+        ctx.fillText('θ', O[0] + 42 * Math.cos(a1 + diff / 2), O[1] + 42 * Math.sin(a1 + diff / 2) + 4);
       }
       ctx.fillStyle = P.tgt; ctx.beginPath(); ctx.arc(sx, sy, 8, 0, 7); ctx.fill();
       ctx.fillStyle = P.pred; ctx.beginPath(); ctx.arc(px, py, 9, 0, 7); ctx.fill();
@@ -74,11 +90,22 @@
       const [x, y] = pointerPos(cv, e);
       p = toLat(Math.max(8, Math.min(W - 8, x)), Math.max(8, Math.min(H - 8, y)));
     };
-    cv.addEventListener('pointerdown', (e) => { dragging = true; cv.setPointerCapture(e.pointerId); move(e); });
-    cv.addEventListener('pointermove', (e) => { if (dragging) move(e); });
-    cv.addEventListener('pointerup', () => (dragging = false));
+    const onDown = (e: PointerEvent) => { dragging = true; cv.setPointerCapture(e.pointerId); move(e); };
+    const onMove = (e: PointerEvent) => { if (dragging) move(e); };
+    const onUp = () => { dragging = false; };
+    cv.addEventListener('pointerdown', onDown);
+    cv.addEventListener('pointermove', onMove);
+    cv.addEventListener('pointerup', onUp);
+    cv.addEventListener('pointercancel', onUp);
     draw();
-    return registerDemo(fig, undefined, () => draw());
+    const stopDemo = registerDemo(fig, undefined, () => draw());
+    return () => {
+      stopDemo();
+      cv.removeEventListener('pointerdown', onDown);
+      cv.removeEventListener('pointermove', onMove);
+      cv.removeEventListener('pointerup', onUp);
+      cv.removeEventListener('pointercancel', onUp);
+    };
   });
 </script>
 
@@ -87,11 +114,14 @@
   <div class="flex flex-wrap items-start gap-[18px]">
     <canvas bind:this={cv} aria-label="Dos vectores en un plano y la distancia entre ellos" class="max-w-full cursor-crosshair touch-none"></canvas>
     <div class="readout min-w-0 flex-[1_1_200px]">
-      <div>s = (<b>{s[0].toFixed(1)}</b>, <b>{s[1].toFixed(1)}</b>)   ŝ = (<b>{p[0].toFixed(2)}</b>, <b>{p[1].toFixed(2)}</b>)</div>
+      <div class="flex flex-wrap gap-x-3">
+        <span>s = (<b>{s[0].toFixed(1)}</b>, <b>{s[1].toFixed(1)}</b>)</span>
+        <span>ŝ = (<b>{p[0].toFixed(2)}</b>, <b>{p[1].toFixed(2)}</b>)</span>
+      </div>
       <div>error ŝ − s = (<b>{dx.toFixed(2)}</b>, <b>{dy.toFixed(2)}</b>)</div>
       <div class={mode === 'l1' ? 'text-ink' : ''}>L1 = |{dx.toFixed(2)}| + |{dy.toFixed(2)}| = <b>{l1.toFixed(2)}</b></div>
       <div class={mode === 'l2' ? 'text-ink' : ''}>L2 = √({dx.toFixed(2)}² + {dy.toFixed(2)}²) = <b>{l2.toFixed(2)}</b></div>
-      <div>L2² (error cuadrático) = <b>{(l2 * l2).toFixed(2)}</b></div>
+      <div>L2² <span class="font-body text-[0.82rem] text-muted">(error cuadrático)</span> = <b>{(l2 * l2).toFixed(2)}</b></div>
       <div class={mode === 'cos' ? 'text-ink' : ''}>cos(θ) = <b>{cos.toFixed(3)}</b></div>
       <div class="mt-2 max-w-[34ch] font-body text-[.95rem] text-ink">{msgs[mode]}</div>
     </div>

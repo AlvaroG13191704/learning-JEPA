@@ -3,6 +3,7 @@
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, registerDemo, reduceMotion, rnd } from '../lib/canvas';
   import { drawScene } from '../lib/scene';
+  import Icon from '../lib/Icon.svelte';
 
   // Rangos del paper: 4 objetivos con escala 15–20 % y proporción 0.75–1.5; contexto con escala 85–100 %.
   const W = 336, G = 14, cs = W / G;
@@ -52,8 +53,10 @@
         const a = Math.max(0, Math.min(1, e * 4 - i));
         ctx.fillStyle = alpha(P.tgt, 0.3 * a); ctx.fillRect(b.x * cs, b.y * cs, b.w * cs, b.h * cs);
         ctx.strokeStyle = alpha(P.tgt, a); ctx.lineWidth = 2.5; ctx.strokeRect(b.x * cs + 1.5, b.y * cs + 1.5, b.w * cs - 3, b.h * cs - 3);
-        ctx.fillStyle = alpha(P.tgt, a); ctx.font = '700 12px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-        ctx.fillText('y' + (i + 1), b.x * cs + 5, b.y * cs + 4);
+        ctx.fillStyle = alpha(P.surface, 0.88 * a);
+        ctx.fillRect(b.x * cs + 3, b.y * cs + 3, 20, 15);
+        ctx.fillStyle = alpha(P.tgt, a); ctx.font = '700 11px ' + P.mono; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillText('y' + (i + 1), b.x * cs + 5, b.y * cs + 5);
       });
       ctx.fillStyle = alpha(P.ctx, 0.1);
       for (const k of ctxSet) { const [x, y] = k.split(',').map(Number); ctx.fillRect(x * cs, y * cs, cs, cs); }
@@ -66,7 +69,7 @@
 <figure class="demo" bind:this={fig}>
   <div class="demo-head"><h3>El generador de máscaras de I-JEPA</h3><span class="hint">con los rangos reales del paper</span></div>
   <div class="flex flex-wrap items-start gap-[18px]">
-    <canvas bind:this={cv} aria-label="Máscaras de I-JEPA sobre la escena" class="max-w-full"></canvas>
+    <canvas bind:this={cv} aria-label="Máscaras multibloque de I-JEPA sobre una cuadrícula de 14 por 14 parches" class="max-w-full"></canvas>
     <div class="readout min-w-0 flex-[1_1_200px]">
       <div>cuadrícula <b>14 × 14</b> = 196 parches</div>
       <div>objetivos <b>4</b> bloques, escala 15–20 %, proporción 0.75–1.5</div>
@@ -78,8 +81,12 @@
     </div>
   </div>
   <div class="controls">
-    <button class="chip go" onclick={sample}>Nuevas máscaras</button>
-    <button class="chip" aria-pressed={small} onclick={toggleSmall}>{small ? 'Volver a bloques del paper' : 'Probar objetivos diminutos'}</button>
+    <button class="chip go" onclick={sample}>
+      <Icon name="refresh" size={14} />Nuevas máscaras
+    </button>
+    <button class="chip" aria-pressed={small} onclick={toggleSmall}>
+      {small ? 'Volver a bloques del paper' : 'Probar objetivos diminutos'}
+    </button>
   </div>
-  <figcaption>Con objetivos diminutos (1 parche) casi todo es visible y basta con copiar al vecino: la red aprende detalles locales, no semántica. El paper muestra que los bloques grandes dan mejores representaciones.</figcaption>
+  <figcaption>Con objetivos diminutos (1 parche) casi todo es visible y basta con copiar al vecino: la red aprende detalles locales, no semántica. El paper muestra que los bloques grandes generan mejores representaciones.</figcaption>
 </figure>

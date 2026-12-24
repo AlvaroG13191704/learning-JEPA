@@ -1,105 +1,88 @@
 <script lang="ts">
-  import Rail from './lib/Rail.svelte';
-  import { chapters } from './lib/chapters';
-  import HeroDemo from './demos/HeroDemo.svelte';
-  import Idea from './chapters/Idea.svelte';
-  import F0Fundamentos from './chapters/F0Fundamentos.svelte';
-  import F1Vectores from './chapters/F1Vectores.svelte';
-  import F2Gradiente from './chapters/F2Gradiente.svelte';
-  import F3Gaussiana from './chapters/F3Gaussiana.svelte';
-  import F4Entropia from './chapters/F4Entropia.svelte';
-  import F5Cem from './chapters/F5Cem.svelte';
-  import F6Transformer from './chapters/F6Transformer.svelte';
-  import F7Ssl from './chapters/F7Ssl.svelte';
-  import F8Colapso from './chapters/F8Colapso.svelte';
-  import P0Byol from './chapters/P0Byol.svelte';
-  import P1Lecun from './chapters/P1Lecun.svelte';
-  import P2Ijepa from './chapters/P2Ijepa.svelte';
-  import P3McJepa from './chapters/P3McJepa.svelte';
-  import P4Ajepa from './chapters/P4Ajepa.svelte';
-  import P5Vjepa from './chapters/P5Vjepa.svelte';
-  import P6Vjepa2 from './chapters/P6Vjepa2.svelte';
-  import P7LlmJepa from './chapters/P7LlmJepa.svelte';
-  import P8LeJepa from './chapters/P8LeJepa.svelte';
-  import P9Platonic from './chapters/P9Platonic.svelte';
-  import P10Counterfactual from './chapters/P10Counterfactual.svelte';
-  import P11Sjepa from './chapters/P11Sjepa.svelte';
-  import P12Stuck from './chapters/P12Stuck.svelte';
-  import P13Hops from './chapters/P13Hops.svelte';
-  import Lecturas from './chapters/Lecturas.svelte';
-  import Convergencia from './chapters/Convergencia.svelte';
-  import Dentro from './chapters/Dentro.svelte';
-  import Investiga from './chapters/Investiga.svelte';
-  import Map from './chapters/Map.svelte';
-
-  const toc = chapters.filter((c) => 'toc' in c);
-  const fund = chapters.filter((c) => 'fund' in c);
+  import Masthead from './lib/Masthead.svelte';
+  import ReferenceDrawer from './lib/ReferenceDrawer.svelte';
+  import MobileNavDrawer from './lib/MobileNavDrawer.svelte';
+  import { atlas } from './lib/store.svelte';
+  import M1Core from './modules/M1Core.svelte';
+  import M2Collapse from './modules/M2Collapse.svelte';
+  import M3Modalities from './modules/M3Modalities.svelte';
+  import M4WorldModels from './modules/M4WorldModels.svelte';
+  import M5LanguageGeometry from './modules/M5LanguageGeometry.svelte';
+  import ConceptMap from './modules/ConceptMap.svelte';
+  import FoundationsLab from './modules/FoundationsLab.svelte';
+  import LabGuide from './modules/LabGuide.svelte';
 </script>
 
-<div class="mx-auto grid max-w-[1180px] grid-cols-[200px_minmax(0,1fr)] gap-12 max-[900px]:grid-cols-[minmax(0,1fr)] max-[900px]:gap-0">
-  <Rail />
-  <main class="min-w-0 pt-6 pb-24">
-    <header id="inicio" class="pt-10 pb-6">
-      <div class="eyebrow">Una guía narrativa · animaciones · 8 fundamentos · 14 papers + 10 lecturas · 2020 → 2026</div>
-      <h1 class="mt-2.5 max-w-[14ch] text-[clamp(2.6rem,6vw,4.4rem)] leading-[1.02] font-extrabold tracking-[-.03em]">
-        Predecir el <em class="text-pred not-italic">significado</em>, no los píxeles
-      </h1>
-      <p class="mt-[18px] max-w-[36ch] text-[1.3rem] leading-[1.45]">
-        JEPA es una forma de enseñar a una red a entender el mundo sin etiquetas: tapas una parte de los datos y le pides que adivine
-        <b>qué hay ahí</b>, no <b>cómo se ve</b> exactamente.
-      </p>
-      <HeroDemo />
-      <ol class="mt-6 grid max-w-[900px] grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-2.5" aria-label="Índice">
-        {#each toc as c}
-          <li>
-            <a href="#{c.id}" class="block h-full rounded-[10px] border border-line bg-surface px-3.5 py-3 text-ink no-underline hover:border-pred">
-              <span class="font-mono text-[.72rem] text-muted">{'toc' in c ? c.toc : ''}</span>
-              <span class="mt-0.5 block font-display font-bold">{'title' in c ? c.title : ''}</span>
-            </a>
-          </li>
-        {/each}
-      </ol>
-      <div class="mt-6 max-w-[900px] rounded-[10px] border border-dashed border-line px-4 py-3.5">
-        <div class="eyebrow">¿Te frenan palabras como gaussiana, cross-entropy o L1? Empieza por los fundamentos</div>
-        <ol class="mt-2 flex flex-wrap gap-2" aria-label="Fundamentos">
-          {#each fund as c}
-            <li><a href="#{c.id}" class="chip inline-block no-underline"><span class="font-mono text-[.72rem] text-muted">{c.tag}</span> {'fund' in c ? c.fund : ''}</a></li>
-          {/each}
-        </ol>
-      </div>
-    </header>
+<a
+  href="#contenido-principal"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[3px] focus:bg-ink focus:px-3 focus:py-2 focus:text-[0.84rem] focus:font-semibold focus:text-paper focus:no-underline"
+>
+  Saltar al contenido principal
+</a>
 
-    <Idea />
-    <Dentro />
-    <F0Fundamentos />
-    <F1Vectores />
-    <F2Gradiente />
-    <F3Gaussiana />
-    <F4Entropia />
-    <F5Cem />
-    <F6Transformer />
-    <F7Ssl />
-    <F8Colapso />
-    <P0Byol />
-    <P1Lecun />
-    <P2Ijepa />
-    <P3McJepa />
-    <P4Ajepa />
-    <P5Vjepa />
-    <P6Vjepa2 />
-    <P7LlmJepa />
-    <P8LeJepa />
-    <P9Platonic />
-    <P10Counterfactual />
-    <P11Sjepa />
-    <P12Stuck />
-    <P13Hops />
-    <Lecturas />
-    <Convergencia />
-    <Map />
-    <Investiga />
-    <footer class="mt-16 border-t border-line pt-4 text-[.9rem] text-muted">
-      Las cifras y detalles de todos los capítulos están contrastados con los PDFs originales (arXiv y, para el documento de LeCun, OpenReview). Antes de citar un número, compruébalo en el paper. Las demos son simplificaciones didácticas en 2D, no reproducciones de los experimentos.
-    </footer>
+<div class="flex min-h-screen flex-col bg-paper text-ink">
+  <Masthead />
+
+  <main id="contenido-principal" class="flex-1">
+    {#if atlas.route.view === 'map'}
+      <ConceptMap />
+    {:else if atlas.route.view === 'foundations'}
+      <FoundationsLab />
+    {:else if atlas.route.view === 'lab'}
+      <LabGuide />
+    {:else if atlas.route.moduleId === 'nucleo'}
+      <M1Core />
+    {:else if atlas.route.moduleId === 'colapso'}
+      <M2Collapse />
+    {:else if atlas.route.moduleId === 'modalidades'}
+      <M3Modalities />
+    {:else if atlas.route.moduleId === 'world-models'}
+      <M4WorldModels />
+    {:else}
+      <M5LanguageGeometry />
+    {/if}
   </main>
+
+  <footer class="border-t border-line bg-rail text-[0.84rem] text-muted">
+    <div class="mx-auto flex max-w-[1320px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div>
+        <span class="font-display font-bold text-ink">Atlas JEPA</span>
+        <span class="mx-2 text-line" aria-hidden="true">|</span>
+        <span>Guía conceptual e interactiva · 2020–2026 · 5 módulos, fundamentos y 28 simulaciones</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-body text-[0.8rem]">
+        <button
+          type="button"
+          onclick={() => atlas.goTo({ view: 'map' })}
+          class="cursor-pointer border-0 bg-transparent p-0 text-ctx underline hover:text-pred"
+        >
+          Mapa conceptual
+        </button>
+        <button
+          type="button"
+          onclick={() => atlas.goTo({ view: 'foundations' })}
+          class="cursor-pointer border-0 bg-transparent p-0 text-ctx underline hover:text-pred"
+        >
+          Fundamentos
+        </button>
+        <button
+          type="button"
+          onclick={() => atlas.goTo({ view: 'lab' })}
+          class="cursor-pointer border-0 bg-transparent p-0 text-ctx underline hover:text-pred"
+        >
+          Práctica e investigación
+        </button>
+        <button
+          type="button"
+          onclick={() => atlas.openReference('radar')}
+          class="cursor-pointer border-0 bg-transparent p-0 text-ctx underline hover:text-pred"
+        >
+          Radar 2026
+        </button>
+      </div>
+    </div>
+  </footer>
 </div>
+
+<ReferenceDrawer />
+<MobileNavDrawer />

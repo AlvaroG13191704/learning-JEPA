@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, registerDemo, gauss } from '../lib/canvas';
   import Chips from '../lib/Chips.svelte';
@@ -38,11 +38,17 @@
   });
 
   $effect(() => {
-    if (preset === 'sano') { squash = 1; shrink = 1; }
-    else if (preset === 'dimensional') { squash = 0.05; shrink = 1; }
-    else { squash = 1; shrink = 0.03; }
+    const p = preset;
+    untrack(() => {
+      if (p === 'sano') { squash = 1; shrink = 1; }
+      else if (p === 'dimensional') { squash = 0.05; shrink = 1; }
+      else { squash = 1; shrink = 0.03; }
+    });
   });
-  $effect(() => { void stats; draw(); });
+  $effect(() => {
+    void stats;
+    untrack(() => draw());
+  });
 
   onMount(() => {
     const ctx = setupCanvas(cv, W, W);
@@ -50,7 +56,12 @@
       const O = W / 2;
       ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, W);
       ctx.strokeStyle = P.line; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(O, 8); ctx.lineTo(O, W - 8); ctx.moveTo(8, O); ctx.lineTo(W - 8, O); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(O, 10); ctx.lineTo(O, W - 8); ctx.moveTo(8, O); ctx.lineTo(W - 10, O); ctx.stroke();
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(W - 14, O - 4); ctx.lineTo(W - 9, O); ctx.lineTo(W - 14, O + 4);
+      ctx.moveTo(O - 4, 14); ctx.lineTo(O, 9); ctx.lineTo(O + 4, 14);
+      ctx.stroke();
       ctx.fillStyle = alpha(P.ctx, 0.55);
       for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(O + x * SC, O - y * SC, 2.6, 0, 7); ctx.fill(); }
       // ejes propios (autovectores) escalados por la raíz del autovalor: 2 desviaciones
@@ -61,8 +72,10 @@
         ctx.strokeStyle = col; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(O - Math.cos(t) * r, O + Math.sin(t) * r); ctx.lineTo(O + Math.cos(t) * r, O - Math.sin(t) * r); ctx.stroke();
       }
-      ctx.fillStyle = P.muted; ctx.font = '11px ' + P.mono; ctx.textAlign = 'left';
-      ctx.fillText('dim 1 →', W - 60, O - 6); ctx.fillText('dim 2 ↑', O + 6, 18);
+      ctx.fillStyle = P.muted; ctx.font = '11px ' + P.mono; ctx.textAlign = 'right';
+      ctx.fillText('dim 1', W - 16, O - 7);
+      ctx.textAlign = 'left';
+      ctx.fillText('dim 2', O + 7, 18);
     };
     draw();
     return registerDemo(fig, undefined, () => draw());
@@ -79,12 +92,18 @@
       <div class="pl-3">[ <b>{f(stats.a)}</b>  <b>{f(stats.b)}</b> ]<br />[ <b>{f(stats.b)}</b>  <b>{f(stats.c)}</b> ]</div>
       <div>autovalores <span class="text-pred">λ₁ = <b>{f(stats.l1)}</b></span>  <span class="text-tgt">λ₂ = <b>{f(stats.l2, 3)}</b></span></div>
       <div>rango efectivo <b>{f(stats.erank)}</b> <span>(máx. 2)</span></div>
-      <div class="mt-1">VICReg · varianza (std por coordenada &lt; 1) <b>{f(stats.vVar, 3)}</b></div>
-      <div>VICReg · covarianza (fuera de la diagonal) <b>{f(stats.vCov, 3)}</b></div>
-      <label class="slider mt-2">aplastar la 2.ª dirección (su varianza pasa a la 1.ª) <b class="text-ink">{f(squash)}</b>
-        <input type="range" min="0" max="1" step="0.01" bind:value={squash} /></label>
-      <label class="slider">encoger toda la nube <b class="text-ink">{f(shrink)}</b>
-        <input type="range" min="0" max="1" step="0.01" bind:value={shrink} /></label>
+      <div class="mt-1">VICReg · varianza <span class="font-body text-[0.82rem] text-muted">(std por coordenada &lt; 1)</span> <b>{f(stats.vVar, 3)}</b></div>
+      <div>VICReg · covarianza <span class="font-body text-[0.82rem] text-muted">(fuera de la diagonal)</span> <b>{f(stats.vCov, 3)}</b></div>
+      <label class="slider mt-2">
+        <span class="font-body text-[0.84rem] text-muted">Aplastar la 2.ª dirección (su varianza pasa a la 1.ª)</span>
+        <b class="text-ink">{f(squash)}</b>
+        <input type="range" min="0" max="1" step="0.01" bind:value={squash} />
+      </label>
+      <label class="slider">
+        <span class="font-body text-[0.84rem] text-muted">Encoger toda la nube</span>
+        <b class="text-ink">{f(shrink)}</b>
+        <input type="range" min="0" max="1" step="0.01" bind:value={shrink} />
+      </label>
     </div>
   </div>
   <Chips label="Ejemplo" bind:value={preset} options={[

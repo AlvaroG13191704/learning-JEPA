@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, registerDemo, reduceMotion, rnd } from '../lib/canvas';
   import Chips from '../lib/Chips.svelte';
+  import Icon from '../lib/Icon.svelte';
 
   /*
     Un bote cruza un río con una corriente que el modelo no ve (la perturbación ε).
@@ -44,7 +45,8 @@
   const mu = (deg: number, T: number) => { const a = dir(deg); return [a[0] * T, a[1] * T]; };
 
   const res = $derived.by(() => {
-    mode; dist;
+    void mode;
+    void dist;
     const fact = sim(FACT, h), truth = sim(alt, h);
     const z1 = fact[fact.length - 1], zt = truth[truth.length - 1];
     const mA = mu(alt, h), mF = mu(FACT, h);
@@ -59,7 +61,11 @@
     dist = { u0: rnd(-0.8, 0.8), w0: rnd(-0.3, 0.2), gain: rnd(0.35, 0.75) };
     phase = reduceMotion ? 1 : 0;
   }
-  $effect(() => { res; showCurrent; phase = reduceMotion ? 1 : phase; draw(); });
+  $effect(() => {
+    void res;
+    void showCurrent;
+    untrack(() => draw());
+  });
 
   onMount(() => {
     const ctx = setupCanvas(cv, W, H);
@@ -94,7 +100,7 @@
       ctx.fillStyle = alpha(P.grass, 0.55); ctx.fillRect(0, OY + 12, W, H - OY); ctx.fillRect(0, 0, W, 18);
       // corriente oculta (líneas de flujo que avanzan)
       if (showCurrent) {
-        ctx.strokeStyle = alpha(P.ink, 0.28); ctx.lineWidth = 1.2;
+        ctx.strokeStyle = alpha(P.ink, 0.38); ctx.lineWidth = 1.2;
         for (let gy = 0; gy < 6; gy++) for (let gx = -6; gx < 7; gx++) {
           const wx = gx + ((flowT * 0.6) % 1), wy = gy * 1.0 + 0.4;
           const c = current(wx, wy);
@@ -102,7 +108,7 @@
           ctx.beginPath(); ctx.moveTo(X(wx), Y(wy)); ctx.lineTo(X(wx + c[0] * L), Y(wy + c[1] * L)); ctx.stroke();
         }
       } else {
-        ctx.fillStyle = alpha(P.ink, 0.35); ctx.font = '12px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillStyle = alpha(P.ink, 0.72); ctx.font = '12px sans-serif'; ctx.textAlign = 'right';
         ctx.fillText('corriente: oculta para el modelo', W - 10, 36);
       }
       const t = Math.min(1, phase);
@@ -145,22 +151,32 @@
   <div class="legend mt-2">
     <span style="--c:var(--ctx)">lo que pasó (acción a)</span>
     <span style="--c:var(--tgt)">lo que habría pasado con a′ (verdad oculta)</span>
-    <span style="--c:var(--muted)">✕ modelo factual solo: μ(z₀, a′)</span>
-    <span style="--c:var(--pred)">○ reutilizar el residuo</span>
+    <div class="inline-flex items-center gap-1.5">
+      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="shrink-0 max-w-full">
+        <path d="M2 2L8 8M8 2L2 8" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      modelo factual solo: μ(z₀, a′)
+    </div>
+    <div class="inline-flex items-center gap-1.5">
+      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="shrink-0 max-w-full">
+        <circle cx="5" cy="5" r="3.5" fill="none" stroke="var(--pred)" stroke-width="2" />
+      </svg>
+      reutilizar el residuo
+    </div>
   </div>
   <div class="controls">
-    <label class="slider" for="cfAlt">rumbo alternativo a′ <input id="cfAlt" type="range" min="0" max="180" step="1" bind:value={alt} /> <b>{alt}°</b></label>
-    <label class="slider" for="cfH">duración h <input id="cfH" type="range" min="0.25" max="3" step="0.05" bind:value={h} /> <b>{h.toFixed(2)}</b></label>
+    <label class="slider" for="cfAlt">rumbo alternativo a′ <input id="cfAlt" type="range" min="0" max="180" step="1" bind:value={alt} /> <b class="text-ink">{alt}°</b></label>
+    <label class="slider" for="cfH">duración h <input id="cfH" type="range" min="0.25" max="3" step="0.05" bind:value={h} /> <b class="text-ink">{h.toFixed(2)}</b></label>
   </div>
-  <div class="flex flex-wrap items-center gap-2">
-    <Chips label="Tipo de perturbación" bind:value={mode} options={[
-      { value: 'uniform', label: 'Corriente uniforme' },
-      { value: 'field', label: 'Corriente que cambia en el espacio' },
-      { value: 'scale', label: 'Motor averiado (escala la acción)' },
-    ]} />
-  </div>
+  <Chips label="Tipo de perturbación" bind:value={mode} options={[
+    { value: 'uniform', label: 'Corriente uniforme' },
+    { value: 'field', label: 'Corriente que cambia en el espacio' },
+    { value: 'scale', label: 'Motor averiado (escala la acción)' },
+  ]} />
   <div class="controls">
-    <button class="chip go" onclick={newCurrent}>Otra corriente</button>
+    <button class="chip go" onclick={newCurrent}>
+      <Icon name="refresh" size={14} />Otra corriente
+    </button>
     <button class="chip" aria-pressed={showCurrent} onclick={() => (showCurrent = !showCurrent)}>{showCurrent ? 'Ocultar corriente' : 'Mostrar la corriente oculta'}</button>
   </div>
   <div class="readout mt-2">

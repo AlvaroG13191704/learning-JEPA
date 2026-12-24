@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, pointerPos, registerDemo, reduceMotion, gauss } from '../lib/canvas';
   import Chips from '../lib/Chips.svelte';
+  import Icon from '../lib/Icon.svelte';
 
   /*
     Juguete de "Short Hops, Long Plans" en un mapa de dos cuartos (como TwoRoom).
@@ -117,7 +118,10 @@
     draw();
   }
   function reset() { agent = [...START]; trail = []; route = []; way = null; used = 0; running = false; status = 'listo'; draw(); }
-  $effect(() => { mode; reset(); });
+  $effect(() => {
+    void mode;
+    untrack(() => reset());
+  });
 
   onMount(() => {
     buildGraph();
@@ -128,9 +132,17 @@
       // pared con puerta arriba
       ctx.fillStyle = P.ink;
       ctx.fillRect(WALL.x0, 0, WALL.x1 - WALL.x0, WALL.d0); ctx.fillRect(WALL.x0, WALL.d1, WALL.x1 - WALL.x0, H - WALL.d1);
-      ctx.fillStyle = P.muted; ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textAlign = 'right'; ctx.fillText('puerta →', WALL.x0 - 6, (WALL.d0 + WALL.d1) / 2 + 4); ctx.textAlign = 'center';
+      const doorY = (WALL.d0 + WALL.d1) / 2;
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(WALL.x0 - 20, doorY); ctx.lineTo(WALL.x0 - 4, doorY);
+      ctx.moveTo(WALL.x0 - 8, doorY - 3); ctx.lineTo(WALL.x0 - 4, doorY); ctx.lineTo(WALL.x0 - 8, doorY + 3);
+      ctx.stroke();
+      ctx.fillStyle = P.muted; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('puerta', WALL.x0 - 24, doorY + 4);
+      ctx.textAlign = 'center';
       // nodos del grafo (datos offline)
-      ctx.fillStyle = alpha(P.muted, 0.28);
+      ctx.fillStyle = alpha(P.muted, 0.34);
       for (const p of nodes) { ctx.beginPath(); ctx.arc(p[0], p[1], 1.6, 0, 7); ctx.fill(); }
       if (route.length) { ctx.strokeStyle = alpha(P.pred, 0.45); ctx.lineWidth = 2; ctx.setLineDash([5, 4]); line(route); ctx.setLineDash([]); }
       // meta
@@ -141,38 +153,45 @@
       if (trail.length) { ctx.strokeStyle = P.ctx; ctx.lineWidth = 2.5; line([START, ...trail]); }
       ctx.fillStyle = P.ctx; ctx.beginPath(); ctx.arc(agent[0], agent[1], 8, 0, 7); ctx.fill();
     };
-    cv.addEventListener('click', (e) => {
+    const onClick = (e: MouseEvent) => {
       const p = pointerPos(cv, e) as Pt;
       if (inWall(p)) return;
       goal = p; reset();
-    });
+    };
+    cv.addEventListener('click', onClick);
     reset();
     let timer = 0;
-    return registerDemo(fig, (dt) => {
+    const stopDemo = registerDemo(fig, (dt) => {
       if (!running) return;
       timer += dt;
       if (timer > (reduceMotion ? 0.12 : 0.22)) { timer = 0; stepOnce(); }
     }, () => draw());
+    return () => {
+      stopDemo();
+      cv.removeEventListener('click', onClick);
+    };
   });
 </script>
 
 <figure class="demo" bind:this={fig}>
   <div class="demo-head"><h3>Una meta lejos, detrás de una pared</h3><span class="hint">toca el área para mover la meta</span></div>
-  <canvas bind:this={cv} aria-label="Dos cuartos separados por una pared con puerta; el agente planifica hacia la meta" class="max-w-full"></canvas>
+  <canvas bind:this={cv} aria-label="Dos cuartos separados por una pared con puerta; el agente planifica hacia la meta" class="max-w-full cursor-pointer"></canvas>
   <div class="legend mt-2">
     <span style="--c:var(--muted)">estados de los datos offline (nodos del grafo)</span>
     <span style="--c:var(--pred)">camino en el grafo y próximo punto</span>
     <span style="--c:var(--ctx)">recorrido del agente</span>
   </div>
-  <div class="flex flex-wrap items-center gap-2">
-    <Chips label="Cómo planificar" bind:value={mode} options={[
-      { value: 'direct', label: 'Directo (horizonte de 5 bloques)' },
-      { value: 'hops', label: 'Saltos cortos sobre el grafo' },
-    ]} />
-  </div>
+  <Chips label="Cómo planificar" bind:value={mode} options={[
+    { value: 'direct', label: 'Directo (horizonte de 5 bloques)' },
+    { value: 'hops', label: 'Saltos cortos sobre el grafo' },
+  ]} />
   <div class="controls">
-    <button class="chip go" onclick={() => { if (status !== 'en curso' && status !== 'listo') reset(); running = !running; if (running) stepOnce(); }}>{running ? 'Pausar' : 'Planificar'}</button>
-    <button class="chip" onclick={reset}>Reiniciar</button>
+    <button class="chip go" onclick={() => { if (status !== 'en curso' && status !== 'listo') reset(); running = !running; if (running) stepOnce(); }}>
+      <Icon name={running ? 'pause' : 'play'} size={14} />{running ? 'Pausar' : 'Planificar'}
+    </button>
+    <button class="chip" onclick={reset}>
+      <Icon name="refresh" size={14} />Reiniciar
+    </button>
   </div>
   <div class="readout mt-2">
     <div>bloques usados <b>{used}</b> de {BUDGET} · <b>{status}</b></div>

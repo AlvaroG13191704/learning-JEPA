@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, registerDemo, reduceMotion, gauss } from '../lib/canvas';
+  import Icon from '../lib/Icon.svelte';
 
   // Muestras x = μ + σ·ε con ε ~ N(0, 1), acumuladas en un histograma frente a la curva teórica.
   const W = 500, H = 250, XMIN = -5, XMAX = 5, NB = 50, PAD = 24;
@@ -34,9 +35,12 @@
       ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
       const base = H - 30, top = 18, ymax = 1.05;
       const Y = (d: number) => base - (d / ymax) * (base - top);
-      // franjas ±1σ y ±2σ
-      ctx.fillStyle = alpha(P.pred, 0.06); ctx.fillRect(X(mu - 2 * sigma), top, X(mu + 2 * sigma) - X(mu - 2 * sigma), base - top);
-      ctx.fillStyle = alpha(P.pred, 0.1); ctx.fillRect(X(mu - sigma), top, X(mu + sigma) - X(mu - sigma), base - top);
+      // franjas ±1σ y ±2σ acotadas al área del gráfico
+      const clampX = (v: number) => Math.max(PAD, Math.min(W - PAD, v));
+      const x2a = clampX(X(mu - 2 * sigma)), x2b = clampX(X(mu + 2 * sigma));
+      const x1a = clampX(X(mu - sigma)), x1b = clampX(X(mu + sigma));
+      ctx.fillStyle = alpha(P.pred, 0.06); ctx.fillRect(x2a, top, x2b - x2a, base - top);
+      ctx.fillStyle = alpha(P.pred, 0.1); ctx.fillRect(x1a, top, x1b - x1a, base - top);
       // histograma normalizado a densidad
       const bw = (XMAX - XMIN) / NB;
       ctx.fillStyle = alpha(P.ctx, 0.55);
@@ -86,13 +90,17 @@
       <div>muestras <b>{n}</b></div>
       <div>media de las muestras <b>{mean.toFixed(2)}</b>  (μ = {mu.toFixed(1)})</div>
       <div>desviación de las muestras <b>{sd.toFixed(2)}</b>  (σ = {sigma.toFixed(2)})</div>
-      <div>dentro de μ ± 1σ <b>{(in1 * 100).toFixed(1)} %</b>  (teoría: 68.3 %)</div>
-      <div>dentro de μ ± 2σ <b>{(in2 * 100).toFixed(1)} %</b>  (teoría: 95.4 %)</div>
+      <div>dentro de μ ± 1σ <b>{(in1 * 100).toFixed(1)} %</b> <span class="font-body text-[0.82rem] text-muted">(teoría: 68.3 %)</span></div>
+      <div>dentro de μ ± 2σ <b>{(in2 * 100).toFixed(1)} %</b> <span class="font-body text-[0.82rem] text-muted">(teoría: 95.4 %)</span></div>
     </div>
   </div>
   <div class="controls">
-    <button class="chip go" onclick={() => (running = !running)}>{running ? 'Pausar' : 'Seguir muestreando'}</button>
-    <button class="chip" onclick={reset}>Vaciar</button>
+    <button class="chip go" onclick={() => (running = !running)}>
+      <Icon name={running ? 'pause' : 'play'} size={14} />{running ? 'Pausar' : 'Seguir muestreando'}
+    </button>
+    <button class="chip" onclick={reset}>
+      <Icon name="refresh" size={14} />Vaciar
+    </button>
   </div>
   <figcaption>Cada gota ámbar es un número x = μ + σ·ε, donde ε sale de la campana estándar (media 0, desviación 1). Con pocas muestras el histograma es irregular; con miles, se pega a la curva. Esa misma fórmula es la que usa CEM para proponer acciones.</figcaption>
 </figure>

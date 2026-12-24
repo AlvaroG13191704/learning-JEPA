@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, pointerPos, registerDemo } from '../lib/canvas';
   import { drawScene, patchConcepts, CATS } from '../lib/scene';
   import Chips from '../lib/Chips.svelte';
+  import Icon from '../lib/Icon.svelte';
 
   // Atención de juguete: cada parche es un vector (qué conceptos contiene + dónde está).
   // El parche elegido hace de consulta (query) y reparte 100 % de atención con softmax.
@@ -31,7 +32,12 @@
     return e.map((v) => v / Z);
   }
 
-  $effect(() => { void mix; void temp; void q; draw(); });
+  $effect(() => {
+    void mix;
+    void temp;
+    void q;
+    untrack(() => draw());
+  });
 
   onMount(() => {
     const ctx = setupCanvas(cv, W, W);
@@ -58,12 +64,17 @@
       ent = (-w.reduce((s, v) => s + (v > 0 ? v * Math.log2(v) : 0), 0)).toFixed(2);
       qLabel = dominant(q);
     };
-    cv.addEventListener('click', (e) => {
+    const onClick = (e: MouseEvent) => {
       const [x, y] = pointerPos(cv, e);
       q = Math.min(G - 1, Math.floor(y / CS)) * G + Math.min(G - 1, Math.floor(x / CS));
-    });
+    };
+    cv.addEventListener('click', onClick);
     draw();
-    return registerDemo(fig, undefined, () => draw());
+    const stopDemo = registerDemo(fig, undefined, () => draw());
+    return () => {
+      stopDemo();
+      cv.removeEventListener('click', onClick);
+    };
   });
 </script>
 
@@ -73,8 +84,13 @@
     <canvas bind:this={cv} aria-label="Pesos de atención de un parche sobre los demás" class="max-w-full cursor-pointer"></canvas>
     <div class="readout min-w-0 flex-[1_1_200px]">
       <div>consulta: parche de <b>{qLabel}</b></div>
-      {#each top as t}<div>→ parche de {dominant(t.i)} <b>{(t.w * 100).toFixed(1)} %</b></div>{/each}
-      <div>entropía de la atención <b>{ent} bits</b> <span>(máx. 6 = mirar los 64 por igual)</span></div>
+      {#each top as t}
+        <div class="flex items-center gap-1.5">
+          <Icon name="arrow-right" size={12} class="text-muted" />
+          <span>parche de {dominant(t.i)} <b>{(t.w * 100).toFixed(1)} %</b></span>
+        </div>
+      {/each}
+      <div>entropía de la atención <b>{ent} bits</b> <span class="font-body text-[0.82rem] text-muted">(máx. 6 = mirar los 64 por igual)</span></div>
       <label class="slider mt-2">temperatura <b class="text-ink">{temp.toFixed(2)}</b>
         <input type="range" min="0.1" max="2" step="0.05" bind:value={temp} /></label>
       <div class="mt-1 max-w-[32ch] font-body text-[.93rem] text-ink">Los pesos siempre suman 100 %: son una softmax. La salida del parche es el promedio de los "valores" de todos, ponderado por estos pesos.</div>

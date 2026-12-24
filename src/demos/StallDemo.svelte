@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, registerDemo, reduceMotion } from '../lib/canvas';
   import Chips from '../lib/Chips.svelte';
+  import Icon from '../lib/Icon.svelte';
 
   /*
     Juguete de "Stuck in Place". El agente debe empujar un bloque hasta la meta.
@@ -68,8 +69,14 @@
     }
     rate = Math.round(ok / 2) + ' %';
   }
-  $effect(() => { mode; reset(); });
-  $effect(() => { hist; draw(); });
+  $effect(() => {
+    void mode;
+    untrack(() => reset());
+  });
+  $effect(() => {
+    void hist;
+    untrack(() => draw());
+  });
 
   onMount(() => {
     const ctx = setupCanvas(cv, W, H);
@@ -99,9 +106,13 @@
       // ejes
       ctx.strokeStyle = P.line; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(GX0, GY0); ctx.lineTo(GX0, GY1); ctx.lineTo(GX1, GY1); ctx.stroke();
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(GX1 - 5, GY1 - 3); ctx.lineTo(GX1, GY1); ctx.lineTo(GX1 - 5, GY1 + 3);
+      ctx.stroke();
       ctx.fillStyle = P.muted; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
       ctx.fillText('distancia', GX0 - 4, GY0 + 4); ctx.fillText('a la meta', GX0 - 4, GY0 + 15);
-      ctx.textAlign = 'center'; ctx.fillText('pasos de MPC →', (GX0 + GX1) / 2, H - 8);
+      ctx.textAlign = 'center'; ctx.fillText('pasos de MPC', (GX0 + GX1) / 2, H - 8);
       // lo que el modelo esperaba (violeta) y lo real (ámbar)
       ctx.strokeStyle = alpha(P.ok, 0.6); ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(GX0, gy(0)); ctx.lineTo(GX1, gy(0)); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = P.ok; ctx.textAlign = 'left'; ctx.fillText('meta', GX1 - 28, gy(0) - 4);
@@ -138,16 +149,18 @@
     <span style="--c:var(--pred)">lo que el modelo cree haber avanzado (acumulado)</span>
     <span style="--c:var(--bad)">brecha: el modelo cree que avanza</span>
   </div>
-  <div class="flex flex-wrap items-center gap-2">
-    <Chips label="Planificador" bind:value={mode} options={[
-      { value: 'base', label: 'Base (arranque en caliente)' },
-      { value: 'mem', label: 'Unstick: memoria de residuos' },
-      { value: 'reinit', label: 'Unstick: reinicio aleatorio' },
-    ]} />
-  </div>
+  <Chips label="Planificador" bind:value={mode} options={[
+    { value: 'base', label: 'Base (arranque en caliente)' },
+    { value: 'mem', label: 'Unstick: memoria de residuos' },
+    { value: 'reinit', label: 'Unstick: reinicio aleatorio' },
+  ]} />
   <div class="controls">
-    <button class="chip go" onclick={() => { if (done) reset(); running = !running; }}>{running ? 'Pausar' : 'Ejecutar episodio'}</button>
-    <button class="chip" onclick={reset}>Reiniciar</button>
+    <button class="chip go" onclick={() => { if (done) reset(); running = !running; }}>
+      <Icon name={running ? 'pause' : 'play'} size={14} />{running ? 'Pausar' : 'Ejecutar episodio'}
+    </button>
+    <button class="chip" onclick={reset}>
+      <Icon name="refresh" size={14} />Reiniciar
+    </button>
     <button class="chip" onclick={many}>Repetir 200 episodios</button>
   </div>
   <div class="readout mt-2">

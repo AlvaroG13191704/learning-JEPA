@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, pointerPos, registerDemo, reduceMotion, gauss } from '../lib/canvas';
+  import Icon from '../lib/Icon.svelte';
 
   // Pérdida de juguete: un valle alargado y girado, L(w) = ½(a·u² + b·v²) con (u, v) = w rotado.
   const W = 440, H = 300, S = 62, A = 1, B = 7, TH = 0.5, CT = Math.cos(TH), ST = Math.sin(TH);
@@ -50,8 +51,17 @@
         ctx.beginPath(); ctx.ellipse(O[0], O[1], Math.sqrt((2 * c) / A) * S, Math.sqrt((2 * c) / B) * S, -TH, 0, 7); ctx.fill(); ctx.stroke();
       }
       ctx.fillStyle = P.ok; ctx.beginPath(); ctx.arc(O[0], O[1], 4, 0, 7); ctx.fill();
-      ctx.fillStyle = P.muted; ctx.font = '11px ' + P.mono; ctx.textAlign = 'left';
-      ctx.fillText('peso w₁ →', W - 78, H - 8); ctx.fillText('peso w₂ ↑', 6, 14);
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(W - 22, H - 12); ctx.lineTo(W - 8, H - 12);
+      ctx.moveTo(W - 12, H - 15); ctx.lineTo(W - 8, H - 12); ctx.lineTo(W - 12, H - 9);
+      ctx.moveTo(12, 26); ctx.lineTo(12, 10);
+      ctx.moveTo(9, 14); ctx.lineTo(12, 10); ctx.lineTo(15, 14);
+      ctx.stroke();
+      ctx.fillStyle = P.muted; ctx.font = '11px ' + P.mono; ctx.textAlign = 'right';
+      ctx.fillText('peso w₁', W - 26, H - 8);
+      ctx.textAlign = 'left';
+      ctx.fillText('peso w₂', 20, 18);
       const pts = [...trail, w].map(scr);
       ctx.strokeStyle = P.ctx; ctx.lineWidth = 2; ctx.beginPath();
       pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
@@ -64,18 +74,23 @@
         ctx.fillStyle = P.ctx; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill();
       }
     };
-    cv.addEventListener('click', (e) => {
+    const onClick = (e: MouseEvent) => {
       const [x, y] = pointerPos(cv, e);
       start = [(x - O[0]) / S, (O[1] - y) / S];
       reset();
-    });
+    };
+    cv.addEventListener('click', onClick);
     reset();
     let t = 0;
-    return registerDemo(fig, (dt) => {
+    const stopDemo = registerDemo(fig, (dt) => {
       if (!running) return;
       t += dt;
       if (t > (reduceMotion ? 0.25 : 0.12)) { t = 0; stepOnce(); }
     }, () => draw());
+    return () => {
+      stopDemo();
+      cv.removeEventListener('click', onClick);
+    };
   });
 </script>
 
@@ -87,17 +102,24 @@
       <div>paso <b>{step}</b></div>
       <div>pérdida L(w) <b>{lossTxt}</b></div>
       <div>tamaño del gradiente ‖∇L‖ <b>{gradTxt}</b></div>
-      <label class="slider mt-2">tasa de aprendizaje η = <b>{lr.toFixed(2)}</b>
+      <label class="slider mt-2">tasa de aprendizaje η = <b class="text-ink">{lr.toFixed(2)}</b>
         <input type="range" min="0.02" max="0.32" step="0.01" bind:value={lr} oninput={reset} />
       </label>
-      <label class="slider"><input type="checkbox" bind:checked={noisy} onchange={reset} style="width:auto" /> gradiente con ruido (mini-lotes)</label>
+      <label class="mt-1 flex cursor-pointer items-center gap-2 font-body text-[0.86rem] text-muted">
+        <input type="checkbox" bind:checked={noisy} onchange={reset} class="accent-pred" />
+        gradiente con ruido (mini-lotes)
+      </label>
       <div class="mt-2 max-w-[30ch] font-body text-[.93rem] text-ink">{status || 'La flecha ámbar es −∇L: la dirección en la que la pérdida baja más rápido desde ese punto.'}</div>
     </div>
   </div>
   <div class="controls">
-    <button class="chip go" onclick={toggle}>{running ? 'Pausar' : 'Descender'}</button>
+    <button class="chip go" onclick={toggle}>
+      <Icon name={running ? 'pause' : 'play'} size={14} />{running ? 'Pausar' : 'Descender'}
+    </button>
     <button class="chip" onclick={() => { running = false; stepOnce(); }}>Un paso</button>
-    <button class="chip" onclick={reset}>Reiniciar</button>
+    <button class="chip" onclick={reset}>
+      <Icon name="refresh" size={14} />Reiniciar
+    </button>
   </div>
   <figcaption>Cada elipse es una curva de nivel: todos sus puntos tienen la misma pérdida. Sube η por encima de 0.28 y verás el zigzag que diverge; bájala a 0.03 y verás lo lento que avanza. Una red real tiene millones de pesos en vez de 2, pero el paso es el mismo: w ← w − η·∇L.</figcaption>
 </figure>

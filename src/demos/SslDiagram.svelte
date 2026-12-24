@@ -89,16 +89,19 @@
 
 <figure class="demo">
   <div class="demo-head"><h3>Cuatro familias, las mismas piezas</h3><span class="hint">ejemplos: {d.ej}</span></div>
-  <div class="overflow-x-auto">
-    <svg class="diagram min-w-[600px]" viewBox="-4 -6 764 128" role="img" aria-label="Esquema de la familia elegida de aprendizaje auto-supervisado">
-      <defs><marker id="ssl-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" /></marker></defs>
+  <div class="w-full max-w-full overflow-x-auto">
+    <svg class="diagram w-full max-w-[760px]" viewBox="-4 -6 764 128" role="img" aria-label="Esquema de la familia elegida de aprendizaje auto-supervisado">
+      <defs>
+        <marker id="ssl-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" /></marker>
+        <marker id="ssl-ar-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ok)" /></marker>
+      </defs>
       <g font-size="12" fill="currentColor">
         {#each d.arrows as a}
           <line x1={a.x1} y1={a.y1} x2={a.x2} y2={a.y2} stroke={a.c ?? 'currentColor'} stroke-width={a.dash ? 2 : 1.2}
-            stroke-dasharray={a.dash ? '4 3' : undefined} marker-end={a.head ? 'url(#ssl-ar)' : undefined} />
+            stroke-dasharray={a.dash ? '4 3' : undefined} marker-end={a.head ? (a.c === 'var(--ok)' ? 'url(#ssl-ar-ok)' : 'url(#ssl-ar)') : undefined} />
         {/each}
         {#each d.boxes as b}
-          <rect x={b.x} y={b.y} width={b.w} height={H} rx="6" fill="var(--surface)" stroke={b.c ?? 'currentColor'} stroke-width={b.bold ? 2 : 1} />
+          <rect x={b.x} y={b.y} width={b.w} height={H} rx="4" fill="var(--surface)" stroke={b.c ?? 'currentColor'} stroke-width={b.bold ? 2 : 1} />
           <text x={b.x + b.w / 2} y={b.y + (b.s ? 16 : 22)} text-anchor="middle">{b.t}</text>
           {#if b.s}<text x={b.x + b.w / 2} y={b.y + 30} text-anchor="middle" font-size="10" fill="var(--muted)">{b.s}</text>{/if}
         {/each}

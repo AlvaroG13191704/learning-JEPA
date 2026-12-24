@@ -4,6 +4,7 @@
   import { setupCanvas, registerDemo, reduceMotion } from '../lib/canvas';
   import { drawScene, patchConcepts, CATS } from '../lib/scene';
   import Chips from '../lib/Chips.svelte';
+  import Icon from '../lib/Icon.svelte';
 
   /*
     Animación paso a paso de UNA iteración de entrenamiento de un JEPA estilo I-JEPA.
@@ -100,8 +101,14 @@
     }
   }
   function reset() { iter = 1; newMask(); step = 0; p = reduceMotion ? 1 : 0; draw(); }
-  $effect(() => { mode; untrack(reset); });
-  $effect(() => { tau; draw(); });
+  $effect(() => {
+    void mode;
+    untrack(() => reset());
+  });
+  $effect(() => {
+    void tau;
+    untrack(() => draw());
+  });
 
   const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -133,7 +140,7 @@
     }
     function box(b: { x: number; y: number; w: number; h: number }, col: string, title: string, sub: string, glow: number, weights: number[]) {
       ctx.fillStyle = alpha(col, 0.06 + 0.16 * glow); ctx.strokeStyle = col; ctx.lineWidth = 1.5 + glow * 1.5;
-      ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 10); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 6); ctx.fill(); ctx.stroke();
       ctx.fillStyle = P.ink; ctx.font = '700 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       ctx.fillText(title, b.x + b.w / 2, b.y + 8);
       ctx.fillStyle = P.muted; ctx.font = '11px sans-serif'; ctx.fillText(sub, b.x + b.w / 2, b.y + 25);
@@ -170,7 +177,7 @@
         ctx.beginPath(); ctx.moveTo(IX + k * cs, IY); ctx.lineTo(IX + k * cs, IY + IMG); ctx.moveTo(IX, IY + k * cs); ctx.lineTo(IX + IMG, IY + k * cs); ctx.stroke();
       }
       if (step === 0) {
-        ctx.font = '10px monospace'; ctx.fillStyle = alpha(P.ink, e); ctx.textAlign = 'left';
+        ctx.font = '10px ' + P.mono; ctx.fillStyle = alpha(P.ink, e); ctx.textAlign = 'left';
         for (let i = 0; i < N; i++) { const [x, y] = patchXY(i); ctx.fillText(String(i), x + 3, y + 11); }
       }
       if (step >= 1) {
@@ -184,7 +191,7 @@
         ctx.strokeStyle = alpha(P.tgt, mA); ctx.lineWidth = 3; ctx.strokeRect(t0[0] + 1.5, t0[1] + 1.5, 2 * cs - 3, 2 * cs - 3);
       }
       ctx.fillStyle = P.muted; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText('imagen → 16 parches', IX, IY - 10);
+      ctx.fillText('imagen: 16 parches', IX, IY - 10);
 
       // ---- Cajas ----
       const ewOk = mode === 'ok';
@@ -272,7 +279,7 @@
             const k = ease(clamp01(t / 0.7));
             const mx = lerp(x + cs / 2, BOX.pred.x + 20 + j * 20, k), my = lerp(y + cs / 2, BOX.pred.y + 50, k);
             ctx.setLineDash([3, 2]); ctx.strokeStyle = P.tgt; ctx.lineWidth = 1.5; ctx.strokeRect(mx - 6, my - 12, 12, 24); ctx.setLineDash([]);
-            ctx.fillStyle = P.tgt; ctx.font = '9px monospace'; ctx.textAlign = 'center'; ctx.fillText(String(i), mx, my + 3);
+            ctx.fillStyle = P.tgt; ctx.font = '9px ' + P.mono; ctx.textAlign = 'center'; ctx.fillText(String(i), mx, my + 3);
           });
           ctx.fillStyle = P.tgt; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
           ctx.fillText('tokens de máscara + posición', 470, 175);
@@ -282,7 +289,7 @@
           const a = stag(j, 4, outT, 0.4);
           if (a <= 0) return;
           strip(lerp(BOX.pred.x + BOX.pred.w - 12, PX0 + j * 26, ease(a)), PY, pred(j), P.pred, a);
-          ctx.fillStyle = P.muted; ctx.font = '9px monospace'; ctx.textAlign = 'center';
+          ctx.fillStyle = P.muted; ctx.font = '9px ' + P.mono; ctx.textAlign = 'center';
           if (a >= 1) ctx.fillText(String(tgt[j]), PX0 + j * 26 + 5, PY - 6);
         });
         if (outT > 0.5) { ctx.fillStyle = P.muted; ctx.font = '11px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('ŝ: 4 predicciones', PX0, PY + 62); }
@@ -309,9 +316,9 @@
           ctx.fillStyle = P.muted; ctx.font = '11px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('ŝ: 4 predicciones', PX0, PY + 62);
           ctx.globalAlpha = a;
           ctx.fillStyle = P.surface; ctx.fillRect(736, 142, 120, 48);
-          ctx.fillStyle = P.ink; ctx.font = '700 13px monospace'; ctx.textAlign = 'left';
+          ctx.fillStyle = P.ink; ctx.font = '700 13px ' + P.mono; ctx.textAlign = 'left';
           ctx.fillText('L = ‖ŝ − s‖²', 740, 158);
-          ctx.fillStyle = mode === 'broken' && lossNow < 0.01 ? P.bad : P.pred; ctx.font = '700 18px monospace';
+          ctx.fillStyle = mode === 'broken' && lossNow < 0.01 ? P.bad : P.pred; ctx.font = '700 18px ' + P.mono;
           ctx.fillText(lossNow.toFixed(4), 740, 182);
           ctx.globalAlpha = 1;
         }
@@ -347,7 +354,7 @@
       if (step === 7 && ewOk) {
         for (let k = 0; k < wTgt.length; k++) wTgt[k] = lerp(wTgtStart[k], tau * wTgtStart[k] + (1 - tau) * wCtx[k], e);
         arrow(BOX.ctx.x + BOX.ctx.w / 2, BOX.ctx.y + BOX.ctx.h + 6, BOX.tgt.x + BOX.tgt.w / 2, BOX.tgt.y - 6, P.tgt, 0.85, [2, 4]);
-        ctx.fillStyle = P.tgt; ctx.font = '700 12px monospace'; ctx.textAlign = 'left';
+        ctx.fillStyle = P.tgt; ctx.font = '700 12px ' + P.mono; ctx.textAlign = 'left';
         ctx.fillText(`θ̄ ← ${tau.toFixed(2)}·θ̄ + ${(1 - tau).toFixed(2)}·θ`, BOX.ctx.x + BOX.ctx.w / 2 + 10, 222);
       }
 
@@ -379,30 +386,40 @@
 
 <figure class="demo" bind:this={fig}>
   <div class="demo-head"><h3>Una iteración de entrenamiento, paso a paso</h3><span class="hint">sigue cada vector desde el parche hasta la pérdida</span></div>
-  <div class="overflow-x-auto"><canvas bind:this={cv} aria-label="Animación del flujo interno de un JEPA: máscara, dos encoders, predictor, pérdida, gradiente y EMA" class="max-w-full min-w-[600px]"></canvas></div>
-  <div class="controls">
-    <button class="chip" onclick={prev} aria-label="Paso anterior">◀</button>
-    <button class="chip go" onclick={() => { playing = !playing; hold = 0; }}>{playing ? 'Pausa' : 'Reproducir'}</button>
-    <button class="chip" onclick={next} aria-label="Paso siguiente">▶</button>
-    <Chips label="Variante" bind:value={mode} options={[
-      { value: 'ok', label: 'JEPA correcto (EMA + stop-grad)' },
-      { value: 'broken', label: 'Romperlo: sin EMA ni stop-grad' },
-    ]} />
+  <div class="w-full max-w-full overflow-x-auto">
+    <canvas bind:this={cv} aria-label="Animación del flujo interno de un JEPA: máscara, dos encoders, predictor, pérdida, gradiente y EMA" class="max-w-full min-w-[600px]"></canvas>
   </div>
+  <div class="controls">
+    <button class="chip" onclick={prev} aria-label="Paso anterior">
+      <Icon name="arrow-left" size={14} />
+    </button>
+    <button class="chip go" onclick={() => { playing = !playing; hold = 0; }}>
+      <Icon name={playing ? 'pause' : 'play'} size={14} />{playing ? 'Pausar' : 'Reproducir'}
+    </button>
+    <button class="chip" onclick={next} aria-label="Paso siguiente">
+      <Icon name="arrow-right" size={14} />
+    </button>
+  </div>
+  <Chips label="Variante" bind:value={mode} options={[
+    { value: 'ok', label: 'JEPA correcto (EMA + stop-grad)' },
+    { value: 'broken', label: 'Romperlo: sin EMA ni stop-grad' },
+  ]} />
   <div class="mt-3 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-    <div>
-      <div class="eyebrow">Paso {step + 1} de {STEPS.length}</div>
-      <div class="mt-1 font-display text-[1.05rem] font-bold">{STEPS[step].t}</div>
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="font-display text-[1.05rem] font-bold text-ink">{STEPS[step].t}</div>
+        <span class="font-mono text-[0.76rem] text-muted tabular-nums">Paso {step + 1} / {STEPS.length}</span>
+      </div>
       <p class="mt-1 text-[.98rem]">{STEPS[step].d}</p>
       {#if mode === 'broken' && step >= 5}
         <p class="mt-1 text-[.95rem] text-bad">Sin stop-grad ni EMA, las dos ramas comparten pesos y el gradiente empuja a las dos. La salida más fácil es dar el mismo vector para todo: mira cómo los vectores se vuelven grises y la pérdida se acerca a cero en pocas iteraciones. Eso es el colapso.</p>
       {/if}
       {#if mode === 'ok'}
-        <label class="slider mt-2" for="pipeTau">τ de la EMA <input id="pipeTau" type="range" min="0.5" max="0.999" step="0.001" bind:value={tau} /> <b>{tau.toFixed(3)}</b></label>
+        <label class="slider mt-2" for="pipeTau">τ de la EMA <input id="pipeTau" type="range" min="0.5" max="0.999" step="0.001" bind:value={tau} /> <b class="text-ink">{tau.toFixed(3)}</b></label>
         <p class="hint mt-1">I-JEPA sube τ de 0.996 a 1.0 durante el entrenamiento. Aquí se exagera (0.9) para que veas moverse las barras.</p>
       {/if}
     </div>
-    <pre class="overflow-x-auto rounded-lg border border-line bg-paper p-3 font-mono text-[.74rem] leading-[1.7]">{#each CODE as line, i}<span class="block rounded px-1 {STEPS[step].code === i ? 'bg-pred/15 text-ink font-semibold' : 'text-muted'}">{line}</span>{/each}</pre>
+    <pre class="w-full max-w-full min-w-0 overflow-x-auto rounded border border-line bg-paper p-3 font-mono text-[.74rem] leading-[1.7]">{#each CODE as line, i}<span class="block rounded px-1 {STEPS[step].code === i ? 'bg-pred/15 text-ink font-semibold' : 'text-muted'}">{line}</span>{/each}</pre>
   </div>
   <figcaption>Las barras dentro de cada caja son los pesos de la red. En el paso 6 cambian los del encoder de contexto y del predictor; en el 8, los del objetivo se acercan un poco a los de contexto. Los vectores son de juguete (5 dimensiones con significado); en un ViT real tienen cientos.</figcaption>
 </figure>

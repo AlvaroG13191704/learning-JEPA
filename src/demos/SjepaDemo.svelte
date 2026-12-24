@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, registerDemo, reduceMotion, gauss } from '../lib/canvas';
   import Chips from '../lib/Chips.svelte';
+  import Icon from '../lib/Icon.svelte';
 
   /*
     Plano 2D = espacio de representaciones de la zona tapada.
@@ -52,14 +53,21 @@
   const distMean = $derived(Math.hypot(mean[0] - modes[0].c[0], mean[1] - modes[0].c[1]));
 
   $effect(() => {
-    zone;
-    targets = Array.from({ length: 40 }, (_, i) => {
-      const m = modes[i % 2].c;
-      return [m[0] + gauss() * spread, m[1] + gauss() * spread];
+    void zone;
+    const curModes = modes;
+    const curSpread = spread;
+    untrack(() => {
+      targets = Array.from({ length: 40 }, (_, i) => {
+        const m = curModes[i % 2].c;
+        return [m[0] + gauss() * curSpread, m[1] + gauss() * curSpread];
+      });
+      draw();
     });
-    draw();
   });
-  $effect(() => { samples; draw(); });
+  $effect(() => {
+    void samples;
+    untrack(() => draw());
+  });
 
   onMount(() => {
     const ctx = setupCanvas(cv, W, H);
@@ -98,22 +106,27 @@
   <canvas bind:this={cv} aria-label="Espacio de representaciones: objetivos reales, el promedio de I-JEPA y las muestras de S-JEPA" class="max-w-full"></canvas>
   <div class="legend mt-2">
     <span style="--c:var(--tgt)">lo que de verdad había detrás de la máscara</span>
-    <span style="--c:var(--ink)">✕ I-JEPA: una sola predicción</span>
+    <div class="inline-flex items-center gap-1.5">
+      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" class="shrink-0 max-w-full">
+        <path d="M2 2L8 8M8 2L2 8" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      I-JEPA: una sola predicción
+    </div>
     <span style="--c:var(--pred)">S-JEPA: una predicción por cada z del prior</span>
   </div>
-  <div class="flex flex-wrap items-center gap-2">
-    <Chips label="Qué hay detrás de la máscara" bind:value={zone} options={[
-      { value: 'ambig', label: 'Zona ambigua (¿perro o gato?)' },
-      { value: 'clear', label: 'Zona clara (cielo)' },
-    ]} />
-  </div>
+  <Chips label="Qué hay detrás de la máscara" bind:value={zone} options={[
+    { value: 'ambig', label: 'Zona ambigua (¿perro o gato?)' },
+    { value: 'clear', label: 'Zona clara (cielo)' },
+  ]} />
   <div class="controls">
-    <label class="slider" for="sjN">muestras de z <input id="sjN" type="range" min="1" max="50" step="1" bind:value={n} /> <b>{n}</b></label>
-    <button class="chip go" onclick={() => { resample(); draw(); }}>Muestrear otra vez</button>
+    <label class="slider" for="sjN">muestras de z <input id="sjN" type="range" min="1" max="50" step="1" bind:value={n} /> <b class="text-ink">{n}</b></label>
+    <button class="chip go" onclick={() => { resample(); draw(); }}>
+      <Icon name="refresh" size={14} />Muestrear otra vez
+    </button>
   </div>
   <div class="readout mt-2">
-    <div>incertidumbre de S-JEPA (varianza de las muestras) <b>{U.toFixed(2)}</b></div>
-    <div>incertidumbre de I-JEPA <b>0.00</b> (siempre: no tiene z aleatorio)</div>
+    <div>incertidumbre de S-JEPA <span class="font-body text-[0.82rem] text-muted">(varianza de las muestras)</span> <b>{U.toFixed(2)}</b></div>
+    <div>incertidumbre de I-JEPA <b>0.00</b> <span class="font-body text-[0.82rem] text-muted">(siempre: no tiene z aleatorio)</span></div>
     <div>distancia del promedio al objetivo más cercano <b style:color={distMean > 0.6 ? 'var(--bad)' : 'var(--ink)'}>{distMean.toFixed(2)}</b></div>
   </div>
   <figcaption>

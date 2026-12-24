@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { P, alpha } from '../lib/palette';
   import { setupCanvas, registerDemo, reduceMotion, gauss } from '../lib/canvas';
+  import Icon from '../lib/Icon.svelte';
 
   // CEM en 1 dimensión: buscar la "acción" x que minimiza una energía con trampas (mínimos locales).
   const W = 520, H = 290, PAD = 26, XMAX = 10, N = 40, K = 8, MOM = 0.3, MU0 = 2.2, SD0 = 3;
@@ -31,6 +32,10 @@
     mu = MU0; sd = SD0; samples = []; elites = []; prev = null; it = 0; running = false;
     muTxt = mu.toFixed(2); sdTxt = sd.toFixed(2); bestTxt = '–'; draw();
   }
+  function toggle() {
+    if (sd < 0.05) reset();
+    running = !running;
+  }
 
   onMount(() => {
     const ctx = setupCanvas(cv, W, H);
@@ -52,7 +57,7 @@
     };
     draw = () => {
       ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = P.muted; ctx.font = '10px ' + P.mono; ctx.textAlign = 'left';
+      ctx.fillStyle = P.muted; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('energía E(x): distancia entre el futuro imaginado y la meta', PAD, 11);
       ctx.fillText('distribución de muestreo N(μ, σ²)', PAD, GT - 6);
       ctx.strokeStyle = P.ink; ctx.lineWidth = 2; ctx.beginPath();
@@ -98,8 +103,12 @@
   </div>
   <div class="controls">
     <button class="chip go" onclick={() => { running = false; iterate(); }}>Una iteración</button>
-    <button class="chip" onclick={() => (running = !running)}>{running ? 'Pausar' : 'Automático'}</button>
-    <button class="chip" onclick={reset}>Reiniciar</button>
+    <button class="chip" onclick={toggle}>
+      <Icon name={running ? 'pause' : 'play'} size={14} />{running ? 'Pausar' : 'Automático'}
+    </button>
+    <button class="chip" onclick={reset}>
+      <Icon name="refresh" size={14} />Reiniciar
+    </button>
   </div>
   <figcaption>Ambos empiezan en x = {MU0}. El descenso por gradiente baja al valle más cercano y se queda ahí. CEM mira muchos puntos a la vez, así que suele saltar los valles falsos; a cambio, depende del azar: reinicia unas cuantas veces y verás que a veces también se queda en uno. En V-JEPA 2-AC, x no es un número sino una secuencia de acciones del brazo, y E se calcula con el predictor.</figcaption>
 </figure>

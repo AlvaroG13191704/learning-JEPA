@@ -8,7 +8,7 @@
   const W = 420, H = 300, N = 72;
   const centers = [[-1.1, -0.5], [1.1, -0.4], [0.0, 1.1]];
   const msgs: Record<Mode, string> = {
-    none: 'Sin nada que lo impida, todos los puntos caen al mismo lugar. La pérdida llega a cero y la red no distingue un perro de un auto.',
+    none: 'Sin nada que lo impida, todos los puntos caen al mismo lugar. La pérdida llega a cero y la red no distingue un perro de un automóvil.',
     byol: 'El maestro EMA va un paso atrás: la alumna persigue un blanco que se mueve despacio y no logra colapsar. Las clases se separan, con algo de retraso.',
     vicreg: 'Varianza y covarianza obligan a usar todo el espacio. Las clases quedan separadas y las dos dimensiones aportan información.',
   };
@@ -46,11 +46,27 @@
     function draw() {
       ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = P.line; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(W / 2, 10); ctx.lineTo(W / 2, H - 10); ctx.moveTo(10, H / 2); ctx.lineTo(W - 10, H / 2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 12); ctx.lineTo(W / 2, H - 10);
+      ctx.moveTo(10, H / 2); ctx.lineTo(W - 12, H / 2);
+      ctx.stroke();
+
+      // Puntas de flecha vectoriales para ambos ejes
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(W - 16, H / 2 - 4); ctx.lineTo(W - 11, H / 2); ctx.lineTo(W - 16, H / 2 + 4);
+      ctx.moveTo(W / 2 - 4, 16); ctx.lineTo(W / 2, 11); ctx.lineTo(W / 2 + 4, 16);
+      ctx.stroke();
+
       const cols = [P.ctx, P.tgt, P.ok], S = 80;
-      for (const p of pts) { ctx.fillStyle = cols[p.c]; ctx.beginPath(); ctx.arc(W / 2 + p.x * S, H / 2 - p.y * S, 4.5, 0, 7); ctx.fill(); }
-      ctx.fillStyle = P.muted; ctx.font = '11px ' + P.mono; ctx.textAlign = 'left';
-      ctx.fillText('dimensión 1 →', W - 100, H / 2 - 6); ctx.fillText('dimensión 2 ↑', W / 2 + 6, 20);
+      for (const p of pts) {
+        ctx.fillStyle = cols[p.c];
+        ctx.beginPath(); ctx.arc(W / 2 + p.x * S, H / 2 - p.y * S, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = P.muted; ctx.font = '11px ' + P.mono; ctx.textAlign = 'right';
+      ctx.fillText('dimensión 1', W - 18, H / 2 - 8);
+      ctx.textAlign = 'left';
+      ctx.fillText('dimensión 2', W / 2 + 8, 20);
       metrics();
     }
     function tick(dt: number) {
@@ -68,19 +84,24 @@
 </script>
 
 <figure class="demo" bind:this={fig}>
-  <div class="demo-head"><h3>Mira el colapso en vivo</h3><span class="hint">cada punto es una imagen; el color es su clase real (perro, auto, árbol)</span></div>
+  <div class="demo-head"><h3>Observa el colapso en vivo</h3><span class="hint">cada punto es una imagen; el color es su clase real</span></div>
   <div class="flex flex-wrap items-start gap-[18px]">
-    <canvas bind:this={cv} aria-label="Espacio de representaciones en 2D" class="max-w-full"></canvas>
+    <canvas bind:this={cv} aria-label="Espacio de representaciones en 2D con tres clases de imágenes" class="max-w-full"></canvas>
     <div class="readout min-w-0 flex-[1_1_180px]">
       <div>varianza promedio <b>{variance}</b></div>
       <div>rango efectivo <b>{rank}</b> <span>(máx. 2)</span></div>
       <div class="mt-2 max-w-[30ch] font-body text-[.95rem] text-ink">{msgs[mode]}</div>
+      <div class="legend mt-2">
+        <span style="--c:var(--ctx)">perro</span>
+        <span style="--c:var(--tgt)">automóvil</span>
+        <span style="--c:var(--ok)">árbol</span>
+      </div>
     </div>
   </div>
-  <Chips label="Método" bind:value={mode} options={[
-    { value: 'none', label: 'Solo "que coincidan"' },
+  <Chips label="Método contra el colapso" bind:value={mode} options={[
+    { value: 'none', label: 'Solo «que coincidan»' },
     { value: 'byol', label: '+ maestro EMA (BYOL)' },
     { value: 'vicreg', label: '+ varianza y covarianza (VICReg)' },
   ]} />
-  <figcaption>"Rango efectivo" mide cuántas dimensiones usa realmente la red: 1 significa que todo cayó en una línea o un punto. Lo calculamos en vivo con los autovalores de la covarianza de estos puntos.</figcaption>
+  <figcaption>«Rango efectivo» mide cuántas dimensiones utiliza realmente la red: 1 significa que todo cayó en una línea o en un punto. Se calcula en vivo con los autovalores de la covarianza de estos puntos.</figcaption>
 </figure>

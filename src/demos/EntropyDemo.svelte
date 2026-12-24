@@ -32,8 +32,18 @@
         <div class="grid grid-cols-[52px_minmax(0,1fr)] items-center gap-2 font-mono text-[.78rem]">
           <span class="text-ink">{w}</span>
           <div class="grid gap-1">
-            <div class="flex items-center gap-2"><i class="block h-2.5 rounded-sm bg-tgt transition-[width]" style:width="{p[i] * 75}%"></i><span class="whitespace-nowrap text-muted">p {pct(p[i])}</span></div>
-            <div class="flex items-center gap-2"><i class="block h-2.5 rounded-sm bg-pred transition-[width]" style:width="{q[i] * 75}%"></i><span class="whitespace-nowrap text-muted">q {pct(q[i])}</span></div>
+            <div class="flex items-center gap-2">
+              <div class="h-2.5 flex-1 min-w-0 overflow-hidden rounded-sm bg-line/40">
+                <i class="block h-full rounded-sm bg-tgt transition-[width]" style:width="{p[i] * 100}%"></i>
+              </div>
+              <span class="w-[54px] shrink-0 text-right whitespace-nowrap text-muted tabular-nums">p {pct(p[i])}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="h-2.5 flex-1 min-w-0 overflow-hidden rounded-sm bg-line/40">
+                <i class="block h-full rounded-sm bg-pred transition-[width]" style:width="{q[i] * 100}%"></i>
+              </div>
+              <span class="w-[54px] shrink-0 text-right whitespace-nowrap text-muted tabular-nums">q {pct(q[i])}</span>
+            </div>
           </div>
         </div>
       {/each}
@@ -47,9 +57,9 @@
     </div>
   </div>
   <div class="readout mt-4 md:grid-cols-3">
-    <div>entropía H(p) <b>{H.toFixed(2)} bits</b><br /><span>la incertidumbre propia del problema</span></div>
-    <div>cross-entropy H(p, q) <b>{CE.toFixed(2)} bits</b><br /><span>la sorpresa media del modelo: la pérdida</span></div>
-    <div>KL(p ‖ q) = H(p,q) − H(p) <b>{KL.toFixed(2)} bits</b><br /><span>lo que sobra por creer q en vez de p</span></div>
+    <div>entropía H(p) <b>{H.toFixed(2)} bits</b><span class="mt-0.5 block font-body text-[0.84rem] text-muted">la incertidumbre propia del problema</span></div>
+    <div>cross-entropy H(p, q) <b>{CE.toFixed(2)} bits</b><span class="mt-0.5 block font-body text-[0.84rem] text-muted">la sorpresa media del modelo: la pérdida</span></div>
+    <div>KL(p ‖ q) = H(p,q) − H(p) <b>{KL.toFixed(2)} bits</b><span class="mt-0.5 block font-body text-[0.84rem] text-muted">lo que sobra por creer q en vez de p</span></div>
   </div>
   <Chips label="La verdad" bind:value={truth} options={[
     { value: 'seguro', label: 'Respuesta única (one-hot)' },
